@@ -291,9 +291,9 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-curtain-right{right:0;transform:scaleX(-1);}
 .ft-tassel{position:absolute;z-index:5;right:35px;top:0;width:28px;height:157px;object-fit:fill;}
 .ft-cover-kicker{position:absolute;z-index:6;left:35px;right:35px;top:390px;color:#f4dfb7;font:9px/1.6 Manrope,sans-serif;letter-spacing:2.1px;text-shadow:0 2px 8px #000;}
-.ft-welcome-music{position:absolute;z-index:12;left:25px;right:25px;bottom:35px;color:#e8d9b8;font:7px/1.5 Manrope,sans-serif;letter-spacing:1.4px;}
-.ft-welcome-music a,.ft-welcome-music span{display:flex;align-items:center;justify-content:center;gap:8px;color:inherit;text-decoration:none;}
-.ft-welcome-music img{width:24px;height:24px;object-fit:contain;}
+.ft-welcome-music{position:absolute;z-index:12;inset:0;pointer-events:none;}
+.ft-welcome-music a,.ft-welcome-music span{display:contents;color:inherit;text-decoration:none;}
+.ft-welcome-music img{width:24px;height:24px;object-fit:contain;pointer-events:auto;}
 .ft-cover-main{height:610px;position:relative;overflow:hidden;background:#07112b url('assets/original/texture-starfield.png') center/320px auto repeat;}
 .ft-castle-landscape{position:absolute;z-index:1;left:-110px;top:110px;width:540px;height:355px;object-fit:contain;max-width:none;}
 .ft-cover-knight{position:absolute;z-index:3;right:-3px;top:220px;width:174px;height:205px;object-fit:contain;}
