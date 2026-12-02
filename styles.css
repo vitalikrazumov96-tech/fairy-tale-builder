@@ -968,3 +968,31 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   .ft-original-layout .cover-names{left:12%!important;right:12%!important;top:1.7%!important;height:6.6%!important;}
   .ft-original-layout .cover-date{left:13%!important;right:13%!important;top:94%!important;height:6%!important;}
 }
+
+
+/* Stage 2.3 — final plaque alignment matched to the user's reference screenshot.
+   Keep the names centered on the upper plaque; move the date up so its visual
+   center sits in the middle of the lower ivory plaque (about 93% of stage height). */
+.ft-original-layout .cover-names{
+  left:12%!important;
+  right:12%!important;
+  top:1.7%!important;
+  height:6.6%!important;
+  justify-content:center!important;
+  align-items:center!important;
+  text-align:center!important;
+}
+.ft-original-layout .cover-date{
+  left:13%!important;
+  right:13%!important;
+  top:89.7%!important;
+  height:6.6%!important;
+  bottom:auto!important;
+  justify-content:center!important;
+  align-items:center!important;
+  text-align:center!important;
+}
+@media(max-width:700px){
+  .ft-original-layout .cover-names{left:12%!important;right:12%!important;top:1.7%!important;height:6.6%!important;}
+  .ft-original-layout .cover-date{left:13%!important;right:13%!important;top:89.7%!important;height:6.6%!important;}
+}
