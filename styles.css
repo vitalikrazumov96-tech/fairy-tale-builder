@@ -1173,3 +1173,14 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 /* Welcome scene: dancing couple placed at the foot of the lantern-lit scene. */
 .ft-original-layout .ft-welcome-scene .ft-dancing-couple{top:auto!important;bottom:8px!important;left:50%!important;transform:translateX(-50%)!important;width:238px!important;height:278px!important;object-fit:contain!important;}
 @media(max-width:700px){.ft-original-layout .ft-welcome-scene .ft-dancing-couple{width:218px!important;height:255px!important;bottom:6px!important;}}
+
+/* Keep the editor scroll independent from the preview */
+@media(min-width:701px){
+  html,body{height:100%;overflow:hidden}
+  .workspace{height:calc(100vh - 76px);min-height:0;overflow:hidden}
+  .editor-area{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .preview-area{height:100%;min-height:0;position:relative;overflow:hidden}
+}
+@media(min-width:701px) and (max-width:1100px){
+  .sidebar{height:calc(100vh - 76px);min-height:0;overflow-y:auto}
+}
