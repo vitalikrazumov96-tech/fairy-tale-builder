@@ -1026,3 +1026,21 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 @media(max-width:700px){
   .position-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
+
+
+/* Stage 2.5 — preserve the original 833:1400 portrait ratio on phones.
+   The cover height now follows its actual width instead of a fixed viewport
+   height, and the frame fills the stage without vertical stretching. */
+@media(max-width:700px){
+  .ft-original-layout .ft-cover{
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:833 / 1400!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+  .ft-original-layout .ft-cover-ornate-frame{
+    top:0!important;
+    height:100%!important;
+  }
+}
