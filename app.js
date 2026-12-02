@@ -113,7 +113,7 @@ function renderPreview(){
    </div>
  </section>`;
  html+=section("welcome",`<div class="ft-original-scene ft-welcome-scene">
-   <div class="ft-welcome-music">${c.music?`<a href="${esc(c.music)}" target="_blank" rel="noopener"><img class="ft-welcome-play-image" src="${asset('music-play.png')}" alt="Воспроизвести музыку" style="${coverPlayImageStyle()}"/>ВКЛЮЧИТЕ МУЗЫКУ ДЛЯ ПОГРУЖЕНИЯ</a>`:`<span><img class="ft-welcome-play-image" src="${asset('music-play.png')}" alt="" style="${coverPlayImageStyle()}"/>ВКЛЮЧИТЕ МУЗЫКУ ДЛЯ ПОГРУЖЕНИЯ</span>`}</div>
+   <div class="ft-welcome-music">${c.music?`<a href="${esc(c.music)}" target="_blank" rel="noopener" aria-label="Воспроизвести музыку"><img class="ft-welcome-play-image" src="${asset('music-play.png')}" alt="Воспроизвести музыку" style="${coverPlayImageStyle()}"/></a>`:`<span><img class="ft-welcome-play-image" src="${asset('music-play.png')}" alt="" style="${coverPlayImageStyle()}"/></span>`}</div>
    <img class="ft-dancing-couple" src="${asset('dancing-couple.png')}" alt="Пара танцует" style="${coupleImageStyle()}"/>
    <img class="ft-welcome-trumpet" src="${asset('trumpet.png')}" alt="" style="${decorationImageStyle('welcomeTrumpet')}"/>
    <img class="ft-welcome-note ft-note-one" src="${asset('music-note-1.png')}" alt="" style="${decorationImageStyle('welcomeNoteOne')}"/>
