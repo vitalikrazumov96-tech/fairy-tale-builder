@@ -1044,3 +1044,62 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
     height:100%!important;
   }
 }
+
+
+
+/* Stage 2.6 — continuous right-to-left wedding messages in the dark bands
+   above and below the ornate frame. Two identical copies create a seamless loop. */
+.ft-original-layout .ft-marquee{
+  position:absolute!important;
+  z-index:30!important;
+  left:0!important;
+  right:0!important;
+  height:clamp(22px,3.8vw,32px)!important;
+  overflow:hidden!important;
+  display:flex!important;
+  align-items:center!important;
+  background:rgba(5,10,30,.88)!important;
+  color:#f1dfbd!important;
+  pointer-events:none!important;
+  white-space:nowrap!important;
+  font-family:"Manrope",sans-serif!important;
+  font-size:clamp(9px,1.35vw,12px)!important;
+  font-weight:500!important;
+  letter-spacing:.16em!important;
+  line-height:1!important;
+  text-transform:uppercase!important;
+}
+.ft-original-layout .ft-marquee-top{top:0!important;bottom:auto!important;}
+.ft-original-layout .ft-marquee-bottom{top:auto!important;bottom:0!important;}
+.ft-original-layout .ft-marquee-track{
+  display:flex!important;
+  align-items:center!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  height:100%!important;
+  animation:ft-marquee-right-to-left 24s linear infinite!important;
+  will-change:transform;
+}
+.ft-original-layout .ft-marquee-track span{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0 2.5rem!important;
+}
+@keyframes ft-marquee-right-to-left{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+@media(max-width:700px){
+  .ft-original-layout .ft-marquee{
+    height:23px!important;
+    font-size:9px!important;
+    letter-spacing:.12em!important;
+  }
+  .ft-original-layout .ft-marquee-track{animation-duration:20s!important;}
+  .ft-original-layout .ft-marquee-track span{padding:0 1.6rem!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .ft-original-layout .ft-marquee-track{animation:none!important;}
+}
