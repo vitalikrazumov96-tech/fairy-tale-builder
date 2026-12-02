@@ -1062,7 +1062,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   color:#f1dfbd!important;
   pointer-events:none!important;
   white-space:nowrap!important;
-  font-family:"Manrope",sans-serif!important;
+  font-family:"UnifrakturMaguntia",serif!important;
   font-size:clamp(9px,1.35vw,12px)!important;
   font-weight:500!important;
   letter-spacing:.16em!important;
@@ -1085,7 +1085,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   flex:0 0 auto!important;
   align-items:center!important;
   justify-content:center!important;
-  padding:0 2.5rem!important;
+  padding:0 1.25rem!important;
 }
 @keyframes ft-marquee-right-to-left{
   from{transform:translateX(0);}
@@ -1098,7 +1098,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
     letter-spacing:.12em!important;
   }
   .ft-original-layout .ft-marquee-track{animation-duration:20s!important;}
-  .ft-original-layout .ft-marquee-track span{padding:0 1.6rem!important;}
+  .ft-original-layout .ft-marquee-track span{padding:0 .8rem!important;}
 }
 @media(prefers-reduced-motion:reduce){
   .ft-original-layout .ft-marquee-track{animation:none!important;}
