@@ -1141,6 +1141,18 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 }
 
 
+/* Welcome scene refinements: shift the lantern street image 7% left and keep copy above artwork. */
+.ft-original-layout .ft-welcome{
+  background-position:57% center!important;
+}
+.ft-original-layout .ft-welcome-scene .ft-welcome-title,
+.ft-original-layout .ft-welcome-scene .ft-welcome-text{
+  z-index:6!important;
+}
+.ft-original-layout .ft-welcome-scene .ft-dancing-couple{
+  z-index:1!important;
+}
+
 /* Welcome scene: dancing couple placed at the foot of the lantern-lit scene. */
 .ft-original-layout .ft-welcome-scene .ft-dancing-couple{top:auto!important;bottom:8px!important;left:50%!important;transform:translateX(-50%)!important;width:238px!important;height:278px!important;object-fit:contain!important;}
 @media(max-width:700px){.ft-original-layout .ft-welcome-scene .ft-dancing-couple{width:218px!important;height:255px!important;bottom:6px!important;}}
