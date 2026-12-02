@@ -996,3 +996,33 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   .ft-original-layout .cover-names{left:12%!important;right:12%!important;top:1.7%!important;height:6.6%!important;}
   .ft-original-layout .cover-date{left:13%!important;right:13%!important;top:89.7%!important;height:6.6%!important;}
 }
+
+
+/* Stage 2.4 — optional pixel offsets for the cover names and date.
+   Coordinates are measured from the edges of the cover stage. Blank fields
+   leave the existing responsive placement in control. */
+.ft-original-layout .cover-names.ft-user-positioned,
+.ft-original-layout .cover-date.ft-user-positioned{
+  top:var(--ft-pos-top,auto)!important;
+  right:var(--ft-pos-right,auto)!important;
+  bottom:var(--ft-pos-bottom,auto)!important;
+  left:var(--ft-pos-left,auto)!important;
+  width:var(--ft-pos-width,max-content)!important;
+  height:auto!important;
+  max-width:calc(100% - 8px)!important;
+  margin:0!important;
+}
+.ft-original-layout .cover-names.ft-user-positioned{
+  flex-direction:row!important;
+  white-space:nowrap!important;
+}
+.ft-original-layout .cover-date.ft-user-positioned{
+  white-space:nowrap!important;
+}
+.position-settings{grid-column:1/-1;padding:12px 0 4px;border-top:1px solid var(--line,#ddd);}
+.position-settings-title{font-weight:600;font-size:13px;margin-bottom:10px;}
+.position-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.position-grid input{width:100%;min-width:0;}
+@media(max-width:700px){
+  .position-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
