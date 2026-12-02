@@ -1113,3 +1113,29 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   font-weight:400;
   font-display:swap;
 }
+
+
+/* Stage 2.7 — pixel offsets for the welcome title and body copy.
+   The controls measure from the edges of the welcome scene. */
+.ft-original-layout .ft-welcome-scene{
+  position:relative!important;
+}
+.ft-original-layout .ft-welcome-title.ft-user-positioned,
+.ft-original-layout .ft-welcome-text.ft-user-positioned{
+  position:absolute!important;
+  top:var(--ft-pos-top,50%)!important;
+  right:var(--ft-pos-right,auto)!important;
+  bottom:var(--ft-pos-bottom,auto)!important;
+  left:var(--ft-pos-left,50%)!important;
+  width:var(--ft-pos-width,max-content)!important;
+  max-width:calc(100% - 8px)!important;
+  height:auto!important;
+  margin:0!important;
+  transform:var(--ft-pos-transform,translate(-50%,-50%))!important;
+}
+.ft-original-layout .ft-welcome-title.ft-user-positioned{
+  z-index:5!important;
+}
+.ft-original-layout .ft-welcome-text.ft-user-positioned{
+  z-index:5!important;
+}
