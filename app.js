@@ -104,6 +104,8 @@ function renderPreview(){
      <div class="cover-names ft-motion-names${positionClass("names")}"${positionStyle("names")}><span>${esc(c.bride)}</span><i>&</i><span>${esc(c.groom)}</span></div>
      <div class="cover-date ft-motion-date${positionClass("date")}"${positionStyle("date")}>${esc(c.dateText)}</div>
      <div class="ft-cover-music ft-motion-music">${c.music?`<a href="${esc(c.music)}" target="_blank" rel="noopener"><img src="${asset('music-play.png')}" alt="Воспроизвести музыку"/>ВКЛЮЧИТЕ МУЗЫКУ ДЛЯ ПОГРУЖЕНИЯ</a>`:`<span><img src="${asset('music-play.png')}" alt=""/>ВКЛЮЧИТЕ МУЗЫКУ ДЛЯ ПОГРУЖЕНИЯ</span>`}</div>
+     <div class="ft-marquee ft-marquee-top" aria-label="ПРИГЛАШАЕМ ВАС НА НАШУ СВАДЬБУ!"><div class="ft-marquee-track"><span>ПРИГЛАШАЕМ ВАС НА НАШУ СВАДЬБУ!</span><span aria-hidden="true">ПРИГЛАШАЕМ ВАС НА НАШУ СВАДЬБУ!</span></div></div>
+     <div class="ft-marquee ft-marquee-bottom" aria-label="ВКЛЮЧИТЕ МУЗЫКУ ДЛЯ ПОГРУЖЕНИЯ"><div class="ft-marquee-track"><span>ВКЛЮЧИТЕ МУЗЫКУ ДЛЯ ПОГРУЖЕНИЯ</span><span aria-hidden="true">ВКЛЮЧИТЕ МУЗЫКУ ДЛЯ ПОГРУЖЕНИЯ</span></div></div>
    </div>
  </section>`;
  html+=section("welcome",`<div class="ft-original-scene ft-welcome-scene">
