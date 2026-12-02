@@ -1,0 +1,171 @@
+const defaultData = {
+  title:"Наша свадьба", slug:"our-wedding", published:false,
+  couple:{bride:"Екатерина",groom:"Виталий",date:"2027-08-20",dateText:"20 августа 2027",music:"",coverImage:""},
+  welcome:{kicker:"ПРИГЛАШАЕМ ВАС НА НАШУ СВАДЬБУ!",title:"Друзья и родные!",text:"Мы сказали друг другу «да» и зовём вас разделить с нами этот особенный день. Будем счастливы видеть вас рядом!"},
+  venue:{title:"Место встречи",name:"Название площадки",address:"Адрес площадки, город",mapUrl:"",mapLabel:"КАК ДОБРАТЬСЯ?"},
+  schedule:{title:"Тайминг",subtitle:"ПЛАН НАШЕГО ДНЯ",items:[{time:"14:30",name:"Сбор гостей"},{time:"15:30",name:"Церемония"},{time:"16:30",name:"Банкет"},{time:"21:00",name:"Торт"},{time:"23:00",name:"Завершение вечера"}]},
+  dress:{title:"Дресс-код",text:"Поддержите атмосферу нашего дня",colors:["#d9c8bc","#a8aa9a","#e8dfd1","#8c766d","#c3b6a2"]},
+  rsvp:{title:"Анкета",subtitle:"Пожалуйста, заполните анкету до указанной даты",deadline:"2027-06-01",button:"ЗАПОЛНИТЬ АНКЕТУ",formUrl:""},
+  wishes:{title:"Пожелания",text:"Мы не хотим обременять вас хлопотами, поэтому конверт будет лучшим подарком. Однако для нас нет ничего дороже вашего присутствия!"},
+  countdown:{title:"До свадьбы"},
+  contacts:{title:"Контакты",text:"По всем вопросам можно обращаться:",name:"Организатор",phone:"",telegram:""},
+  footer:{signoff:"С любовью,"},
+  visibility:{welcome:true,venue:true,schedule:true,dress:true,rsvp:true,wishes:true,countdown:true,contacts:true},
+  theme:{background:"#f7f2eb",accent:"#929783",fonts:{names:"unifraktur",date:"unifraktur",headings:"cormorant",body:"manrope"},fontSizes:{names:42,date:36,headings:32,body:16}}
+};
+let data = structuredClone(defaultData);
+let active = "cover";
+let supabaseClient = null;
+const $ = s => document.querySelector(s);
+const sections = [
+ ["cover","01","Обложка","Имена, дата и фотография первого экрана."],
+ ["welcome","02","Приветствие","Текст приглашения и обращение к гостям."],
+ ["venue","03","Место проведения","Название площадки, адрес и карта."],
+ ["schedule","04","Тайминг","Расписание свадебного дня."],
+ ["dress","05","Дресс-код","Пожелания по стилю и цветовая палитра."],
+ ["rsvp","06","Анкета гостей","Срок ответа и ссылка на форму RSVP."],
+ ["wishes","07","Пожелания","Текст о подарках и важных деталях."],
+ ["countdown","08","Обратный отсчёт","Автоматический таймер до свадьбы."],
+ ["contacts","09","Контакты","Контакты организатора."],
+ ["footer","10","Финальный экран","Завершающая подпись."]
+];
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val = (obj,path) => path.split(".").reduce((a,k)=>a?.[k],obj);
+function save(){localStorage.setItem("fairytale-builder-data",JSON.stringify(data)); renderPreview();}
+function load(){try{const d=JSON.parse(localStorage.getItem("fairytale-builder-data"));if(d){data=merge(defaultData,d);if(data.couple?.bride==="Анна"&&data.couple?.groom==="Илья"&&data.couple?.date==="2027-07-07"){data.couple.bride="Екатерина";data.couple.groom="Виталий";data.couple.date="2027-08-20";data.couple.dateText="20 августа 2027";}}}catch(e){}}
+function merge(a,b){if(Array.isArray(a))return Array.isArray(b)?b:a;if(a&&typeof a==="object"){const o={...a};for(const k in b||{})o[k]=k in a?merge(a[k],b[k]):b[k];return o}return b??a}
+function nav(){ $("#sectionNav").innerHTML=sections.map(([id,n,name])=>`<button class="nav-item ${active===id?"active":""}" data-section="${id}"><span class="num">${n}</span>${name}${data.visibility[id]===false?'<span class="hidden-tag">СКРЫТ</span>':""}</button>`).join(""); document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>select(b.dataset.section));}
+function select(id){active=id;nav();renderEditor();}
+function field(label,path,value,type="text",full=false,placeholder=""){return `<div class="field ${full?"full-width":""}"><label>${label}</label>${type==="textarea"?`<textarea data-path="${path}" placeholder="${placeholder}">${esc(value)}</textarea>`:`<input data-path="${path}" type="${type}" value="${esc(value)}" placeholder="${placeholder}">`}</div>`}
+const fontOptions=[['cormorant','Cormorant Garamond — изящный'],['playfair','Playfair Display — классический'],['marcellus','Marcellus — античный'],['cinzel','Cinzel — торжественный'],['greatvibes','Great Vibes — рукописный'],['unifraktur','Unifraktur — сказочный готический'],['lora','Lora — книжный'],['manrope','Manrope — современный'],['montserrat','Montserrat — геометрический'],['poiret','Poiret One — воздушный']];
+function fontField(label,path,value){return `<div class="field"><label>${label}</label><select data-font-path="${path}">${fontOptions.map(([v,n])=>`<option value="${v}" ${value===v?'selected':''}>${n}</option>`).join('')}</select></div>`}
+function sizeField(label,key,value,min,max){return `<div class="field size-field"><label for="size-${key}">${label} <output id="size-value-${key}">${value} px</output></label><input id="size-${key}" type="range" min="${min}" max="${max}" step="1" value="${value}" data-size-key="${key}"></div>`}
+function renderEditor(){
+ const s=sections.find(x=>x[0]===active);$("#sectionTitle").textContent=s[2];$("#sectionDescription").textContent=s[3];$("#sectionEyebrow").textContent=`РАЗДЕЛ ${s[1]}`;
+ let html="";
+ const vis=active!=="cover"&&active!=="footer";
+ if(active==="cover") html=`<div class="field-grid">${field("Имя невесты","couple.bride",data.couple.bride)}${field("Имя жениха","couple.groom",data.couple.groom)}${field("Дата свадьбы","couple.date",data.couple.date,"date")}${field("Отображение даты","couple.dateText",data.couple.dateText)}${field("Музыка (ссылка на аудио)","couple.music",data.couple.music,"text",true)}${fontField("Шрифт имён","theme.fonts.names",data.theme.fonts.names)}${fontField("Шрифт даты","theme.fonts.date",data.theme.fonts.date)}${fontField("Шрифт заголовков разделов","theme.fonts.headings",data.theme.fonts.headings)}${fontField("Шрифт основного текста","theme.fonts.body",data.theme.fonts.body)}${sizeField("Размер имён","names",data.theme.fontSizes?.names??42,14,64)}${sizeField("Размер даты","date",data.theme.fontSizes?.date??36,12,56)}${sizeField("Размер заголовков","headings",data.theme.fontSizes?.headings??32,16,56)}${sizeField("Размер основного текста","body",data.theme.fontSizes?.body??16,10,30)}</div><p class="hint">Размер каждого типа надписей можно настроить отдельно. Для длинных имён уменьши размер ползунком «Размер имён» — результат сразу появится в предпросмотре.</p>`;
+ if(active==="welcome") html=`<div class="field-grid">${field("Заголовок","welcome.title",data.welcome.title)}${field("Подзаголовок","welcome.kicker",data.welcome.kicker)}${field("Текст приглашения","welcome.text",data.welcome.text,"textarea",true)}</div>`;
+ if(active==="venue") html=`<div class="field-grid">${field("Заголовок раздела","venue.title",data.venue.title)}${field("Название площадки","venue.name",data.venue.name)}${field("Адрес","venue.address",data.venue.address,"text",true)}${field("Ссылка на карту","venue.mapUrl",data.venue.mapUrl,"url",true)}${field("Текст ссылки","venue.mapLabel",data.venue.mapLabel)}</div>`;
+ if(active==="schedule") html=`<div class="field-grid">${field("Заголовок","schedule.title",data.schedule.title)}${field("Подзаголовок","schedule.subtitle",data.schedule.subtitle)}</div><div id="scheduleFields">${data.schedule.items.map((it,i)=>`<div class="field-grid schedule-item"><div class="field"><label>Время</label><input data-schedule-time="${i}" value="${esc(it.time)}"></div><div class="field"><label>Событие</label><input data-schedule-name="${i}" value="${esc(it.name)}"></div></div>`).join("")}</div><button class="btn btn-outline" id="addSchedule">＋ Добавить событие</button>`;
+ if(active==="dress") html=`<div class="field-grid">${field("Заголовок","dress.title",data.dress.title)}${field("Описание","dress.text",data.dress.text,"textarea",true)}${data.dress.colors.map((c,i)=>`<div class="field"><label>Цвет ${i+1}</label><input type="color" data-color="${i}" value="${c}"></div>`).join("")}</div>`;
+ if(active==="rsvp") html=`<div class="field-grid">${field("Заголовок","rsvp.title",data.rsvp.title)}${field("Текст под заголовком","rsvp.subtitle",data.rsvp.subtitle,"textarea",true)}${field("Ответить до","rsvp.deadline",data.rsvp.deadline,"date")}${field("Надпись на кнопке","rsvp.button",data.rsvp.button)}${field("Ссылка на анкету","rsvp.formUrl",data.rsvp.formUrl,"url",true)}</div><p class="hint">На следующем этапе добавим встроенную анкету и таблицу ответов гостей, чтобы не зависеть от внешних сервисов.</p>`;
+ if(active==="wishes") html=`<div class="field-grid">${field("Заголовок","wishes.title",data.wishes.title)}${field("Текст пожеланий","wishes.text",data.wishes.text,"textarea",true)}</div>`;
+ if(active==="countdown") html=`<p class="hint">Таймер автоматически считает дни, часы, минуты и секунды до даты, указанной на обложке.</p>${field("Заголовок","countdown.title",data.countdown.title)}`;
+ if(active==="contacts") html=`<div class="field-grid">${field("Заголовок","contacts.title",data.contacts.title)}${field("Подпись","contacts.text",data.contacts.text,"textarea",true)}${field("Имя / роль","contacts.name",data.contacts.name)}${field("Телефон","contacts.phone",data.contacts.phone,"tel")}${field("Telegram (ссылка или @username)","contacts.telegram",data.contacts.telegram,"text",true)}</div>`;
+ if(active==="footer") html=`<div class="field-grid">${field("Финальная подпись","footer.signoff",data.footer.signoff)}${field("Имя невесты","couple.bride",data.couple.bride)}${field("Имя жениха","couple.groom",data.couple.groom)}${field("Дата","couple.dateText",data.couple.dateText)}</div>`;
+ if(vis)html+=`<div class="toggle-row"><span>Показывать этот раздел на сайте</span><input type="checkbox" id="visibleToggle" ${data.visibility[active]!==false?"checked":""}></div>`;
+ $("#editor").innerHTML=html;
+ $("#editor").querySelectorAll("[data-path]").forEach(el=>el.addEventListener("input",()=>{setPath(data,el.dataset.path,el.value);save();if(el.dataset.path==="title")$("#projectTitle").textContent=el.value}));
+ $("#editor").querySelectorAll("[data-font-path]").forEach(el=>el.addEventListener("change",()=>{setPath(data,el.dataset.fontPath,el.value);save()}));
+ $("#editor").querySelectorAll("[data-size-key]").forEach(el=>el.addEventListener("input",()=>{data.theme.fontSizes=data.theme.fontSizes||{names:42,date:36,headings:32,body:16};data.theme.fontSizes[el.dataset.sizeKey]=Number(el.value);const out=$("#size-value-"+el.dataset.sizeKey);if(out)out.textContent=el.value+" px";applyTypographySizes();localStorage.setItem("fairytale-builder-data",JSON.stringify(data));}));
+ $("#editor").querySelectorAll("[data-color]").forEach(el=>el.addEventListener("input",()=>{data.dress.colors[+el.dataset.color]=el.value;save()}));
+ $("#editor").querySelectorAll("[data-schedule-time]").forEach(el=>el.addEventListener("input",()=>{data.schedule.items[+el.dataset.scheduleTime].time=el.value;save()}));
+ $("#editor").querySelectorAll("[data-schedule-name]").forEach(el=>el.addEventListener("input",()=>{data.schedule.items[+el.dataset.scheduleName].name=el.value;save()}));
+ $("#visibleToggle")?.addEventListener("change",e=>{data.visibility[active]=e.target.checked;save();nav()});
+ $("#addSchedule")?.addEventListener("click",()=>{data.schedule.items.push({time:"12:00",name:"Новое событие"});renderEditor();save()});
+}
+function setPath(o,p,v){const a=p.split(".");let x=o;while(a.length>1)x=x[a.shift()];x[a[0]]=v}
+function section(id,content,extra=""){if(data.visibility[id]===false)return"";return `<section class="invite-section ${extra}">${content}</section>`}
+function botanical(kind="branch"){
+ const paths = {
+  branch:`<path d="M82 208C115 169 130 126 119 54M100 164C75 150 55 135 42 109M112 132C137 119 153 99 159 75M118 96C96 84 87 68 86 48M91 181C65 179 45 168 29 149"/><path d="M43 109C26 109 17 99 14 84C30 82 42 90 43 109ZM159 75C175 75 187 65 190 50C173 48 162 57 159 75ZM86 48C72 38 71 22 80 10C94 21 96 36 86 48ZM29 149C13 151 4 142 2 128C17 125 27 134 29 149ZM100 164C85 151 83 137 92 126C106 137 109 151 100 164Z"/>`,
+  wreath:`<path d="M120 15C55 15 20 65 24 121C28 177 68 207 120 207C172 207 212 177 216 121C220 65 185 15 120 15Z"/><path d="M55 55C34 82 36 127 57 154M185 55C206 82 204 127 183 154M70 177C87 193 103 199 120 199M170 177C153 193 137 199 120 199"/><path d="M53 94c-16-4-25-16-24-30 16 0 27 10 24 30ZM187 94c16-4 25-16 24-30-16 0-27 10-24 30ZM65 158c-16 2-28-6-31-20 15-5 28 1 31 20ZM175 158c16 2 28-6 31-20-15-5-28 1-31 20Z"/>`
+ };
+ return `<svg class="botanical botanical-${kind}" viewBox="0 0 240 220" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">${paths[kind]||paths.branch}</g></svg>`;
+}
+function renderPreview(){
+ const c=data.couple,w=data.welcome,v=data.venue;
+ const fontMap={cormorant:'"Cormorant Garamond",serif',playfair:'"Playfair Display",serif',marcellus:'"Marcellus",serif',cinzel:'"Cinzel",serif',greatvibes:'"Great Vibes",cursive',unifraktur:'"UnifrakturMaguntia",serif',lora:'"Lora",serif',manrope:'"Manrope",sans-serif',montserrat:'"Montserrat",sans-serif',poiret:'"Poiret One",sans-serif'};
+ const fonts=data.theme?.fonts||defaultData.theme.fonts;
+ const selectedFonts={names:fontMap[fonts.names]||fontMap.unifraktur,date:fontMap[fonts.date]||fontMap.unifraktur,headings:fontMap[fonts.headings]||fontMap.cormorant,body:fontMap[fonts.body]||fontMap.manrope};
+ const sizes={names:42,date:36,headings:32,body:16,...(data.theme?.fontSizes||{})};
+ const fontVars=`--ft-font-names:${selectedFonts.names};--ft-font-date:${selectedFonts.date};--ft-font-headings:${selectedFonts.headings};--ft-font-body:${selectedFonts.body};--ft-size-names:${sizes.names}px;--ft-size-date:${sizes.date}px;--ft-size-headings:${sizes.headings}px;--ft-size-body:${sizes.body}px`;
+ const fontRules=`<style>.ft-font-settings .cover-names,.ft-font-settings .ft-footer-names{font-family:${selectedFonts.names} !important;font-size:var(--ft-size-names) !important}.ft-font-settings .cover-date,.ft-font-settings .ft-footer-date{font-family:${selectedFonts.date} !important;font-size:var(--ft-size-date) !important}.ft-font-settings .invite-section h2,.ft-font-settings .ft-cover-kicker,.ft-font-settings .ft-contact-name,.ft-font-settings .ft-time{font-family:${selectedFonts.headings} !important;font-size:var(--ft-size-headings) !important}.ft-font-settings .invite-section p,.ft-font-settings .ft-time-name,.ft-font-settings .ft-contact-details{font-family:${selectedFonts.body} !important;font-size:var(--ft-size-body) !important}</style>`;
+ const asset=name=>`assets/original/${name}`;
+ let html=`<div class="ft-font-settings ft-original-layout" style="${fontVars}">${fontRules}
+ <section class="ft-cover ft-motion-ready" aria-label="Обложка приглашения">
+   <div class="ft-cover-stage">
+     <img class="ft-cloud ft-cloud-left ft-motion-cloud-left" src="${asset('cloud-left.png')}" alt=""/>
+     <img class="ft-cloud ft-cloud-right ft-motion-cloud-right" src="${asset('cloud-right.png')}" alt=""/>
+     <img class="ft-moon-pendant ft-motion-moon" src="${asset('moon-pendant.png')}" alt=""/>
+     <img class="ft-curtain ft-curtain-left ft-motion-curtain-left" src="${asset('curtain-right.png')}" alt=""/>
+     <img class="ft-curtain ft-curtain-right ft-motion-curtain-right" src="${asset('curtain-left.png')}" alt=""/>
+     <img class="ft-tassel ft-motion-tassel" src="${asset('tassel.png')}" alt=""/>
+     <img class="ft-castle-landscape ft-motion-castle" src="${asset('castle-landscape.png')}" alt="Сказочный замок"/>
+     <img class="ft-cover-ornate-frame ft-motion-frame" src="${asset('ornate-frame.png')}" alt=""/>
+     <img class="ft-cover-knight ft-motion-knight" src="${asset('knight-on-horse.png')}" alt="Рыцарь на белом коне"/>
+     <div class="ft-cover-kicker ft-motion-kicker">ПРИГЛАШАЕМ ВАС НА НАШУ СВАДЬБУ!</div>
+     <div class="cover-names ft-motion-names"><span>${esc(c.bride)}</span><i>&</i><span>${esc(c.groom)}</span></div>
+     <div class="cover-date ft-motion-date">${esc(c.dateText)}</div>
+     <div class="ft-cover-music ft-motion-music">${c.music?`<a href="${esc(c.music)}" target="_blank" rel="noopener"><img src="${asset('music-play.png')}" alt="Воспроизвести музыку"/>ВКЛЮЧИТЕ МУЗЫКУ ДЛЯ ПОГРУЖЕНИЯ</a>`:`<span><img src="${asset('music-play.png')}" alt=""/>ВКЛЮЧИТЕ МУЗЫКУ ДЛЯ ПОГРУЖЕНИЯ</span>`}</div>
+   </div>
+ </section>`;
+ html+=section("welcome",`<div class="ft-original-scene ft-welcome-scene">
+   <img class="ft-dancing-couple" src="${asset('dancing-couple.png')}" alt="Пара танцует"/>
+   <img class="ft-welcome-trumpet" src="${asset('trumpet.png')}" alt=""/>
+   <img class="ft-welcome-note ft-note-one" src="${asset('music-note-1.png')}" alt=""/>
+   <img class="ft-welcome-note ft-note-two" src="${asset('music-note-2.png')}" alt=""/>
+   <img class="ft-welcome-note ft-note-three" src="${asset('music-notes.png')}" alt=""/>
+   <div class="ft-overline">${esc(w.kicker)}</div><h2>${esc(w.title)}</h2><p>${esc(w.text)}</p>
+ </div>`,`ft-welcome`);
+ html+=section("venue",`<div class="ft-original-scene ft-venue-scene">
+   <div class="ft-venue-marker">⌖</div><div class="ft-overline">КАК ДОБРАТЬСЯ?</div><h2>${esc(v.title)}</h2>
+   <div class="ft-venue-name">${esc(v.name)}</div><p>${esc(v.address)}</p>
+   ${v.mapUrl?`<a class="ft-original-button" href="${esc(v.mapUrl)}" target="_blank" rel="noopener">${esc(v.mapLabel||'КАК ДОБРАТЬСЯ?')}</a>`:`<span class="ft-original-button">${esc(v.mapLabel||'ЛОКАЦИЯ')}</span>`}
+ </div>`,`ft-venue`);
+ html+=section("schedule",`<div class="ft-original-scene ft-schedule-scene">
+   <div class="ft-overline">ЧТО ВЫ ЗАБЫЛИ НА НАШЕМ БОЛОТЕ?</div><h2>${esc(data.schedule.title)}</h2>
+   <div class="ft-timeline">${data.schedule.items.map((x,i)=>`<div class="ft-time-row"><span class="ft-time">${esc(x.time)}</span><span class="ft-time-marker">${i===0?'✦':i===1?'♧':i===2?'✧':i===3?'♫':'✦'}</span><span class="ft-time-name">${esc(x.name)}</span></div>`).join('')}</div>
+   <div class="ft-schedule-footer">✧　♬　✧　♬　✧</div>
+ </div>`,`ft-schedule`);
+ html+=section("dress",`<div class="ft-original-scene ft-dress-scene">
+   <img class="ft-dress-mirror-art" src="${asset('ornament-mirror.png')}" alt="Сказочное зеркало"/>
+   <h2>${esc(data.dress.title)}</h2><p>${esc(data.dress.text)}</p>
+   <div class="ft-original-palette">${data.dress.colors.map(x=>`<span style="background:${esc(x)}"></span>`).join('')}</div>
+ </div>`,`ft-dress`);
+ html+=section("rsvp",`<div class="ft-original-scene ft-rsvp-scene">
+   <img class="ft-rsvp-frame" src="${asset('final-frame.png')}" alt=""/>
+   <div class="ft-overline">КТО НА СВЕТЕ ВСЕХ МИЛЕЕ?</div><h2>${esc(data.rsvp.title)}</h2>
+   <p>${esc(data.rsvp.subtitle)}${data.rsvp.deadline?`<br><b>до ${esc(data.rsvp.deadline)}</b>`:''}</p>
+   ${data.rsvp.formUrl?`<a class="ft-original-button" href="${esc(data.rsvp.formUrl)}" target="_blank" rel="noopener">${esc(data.rsvp.button)}</a>`:`<span class="ft-original-button">${esc(data.rsvp.button)}</span>`}
+ </div>`,`ft-rsvp`);
+ html+=section("wishes",`<div class="ft-original-scene ft-wishes-scene">
+   <img class="ft-wishes-knight" src="${asset('knight-on-horse.png')}" alt=""/>
+   <h2>${esc(data.wishes.title)}</h2><p>${esc(data.wishes.text)}</p><div class="ft-wishes-flourish">✦　♡　✦</div>
+ </div>`,`ft-wishes`);
+ html+=section("countdown",`<div class="ft-original-scene ft-countdown-scene">
+   <div class="ft-overline">МЫ УЖЕ СЧИТАЕМ ДНИ</div><h2>${esc(data.countdown.title)}</h2>
+   <div class="ft-countdown" id="countdown"><div>—<small>ДНЕЙ</small></div><i>:</i><div>—<small>ЧАСОВ</small></div><i>:</i><div>—<small>МИНУТ</small></div><i>:</i><div>—<small>СЕКУНД</small></div></div>
+ </div>`,`ft-countdown-section`);
+ html+=section("contacts",`<div class="ft-original-scene ft-contacts-scene">
+   <div class="ft-overline">МЫ ВСЕГДА НА СВЯЗИ</div><h2>${esc(data.contacts.title)}</h2><p>${esc(data.contacts.text)}</p>
+   <div class="ft-contact-card"><div class="ft-contact-name">${esc(data.contacts.name)}</div><div class="ft-contact-details">${data.contacts.phone?`<a href="tel:${esc(data.contacts.phone)}">${esc(data.contacts.phone)}</a>`:''}${data.contacts.telegram?`<a href="${esc(data.contacts.telegram.startsWith('http')?data.contacts.telegram:'https://t.me/'+data.contacts.telegram.replace(/^@/,''))}" target="_blank" rel="noopener">${esc(data.contacts.telegram)}</a>`:''}</div></div>
+ </div>`,`ft-contacts`);
+ html+=`<footer class="ft-footer"><img class="ft-footer-frame" src="${asset('final-frame.png')}" alt=""/><div class="ft-footer-notes"><img src="${asset('music-note-1.png')}" alt=""/><img src="${asset('music-note-2.png')}" alt=""/><img src="${asset('music-notes.png')}" alt=""/></div><div class="ft-footer-names">${esc(c.bride)} <i>&</i> ${esc(c.groom)}</div><div class="ft-footer-date">${esc(c.dateText)}</div><div class="ft-footer-sign">${esc(data.footer.signoff)}</div><div class="ft-footer-last">СПАСИБО, ЧТО БУДЕТЕ С НАМИ!</div></footer></div>`;
+ $("#invitation").innerHTML=html;applyTypographySizes();startCountdown();
+}
+
+function applyTypographySizes(){
+ const sizes={names:42,date:36,headings:32,body:16,...(data.theme?.fontSizes||{})};
+ const set=(selector,key)=>document.querySelectorAll(`#invitation ${selector}`).forEach(el=>el.style.setProperty("font-size",`${Number(sizes[key])}px`,"important"));
+ set(".cover-names, .ft-footer-names","names");
+ set(".cover-date, .ft-footer-date","date");
+ set(".ft-intro h2, .invite-section h2, .ft-venue-name, .ft-time, .ft-countdown div, .ft-contact-name, .ft-footer-sign","headings");
+ set(".ft-intro p, .invite-section p, .ft-time-name, .ft-contact-details","body");
+}
+let countdownTimer;function startCountdown(){clearInterval(countdownTimer);const tick=()=>{const el=$("#countdown");if(!el)return;const target=new Date((data.couple.date||"2027-07-07")+"T15:00:00");let n=Math.max(0,target-new Date());const d=Math.floor(n/86400000);n%=86400000;const h=Math.floor(n/3600000);n%=3600000;const m=Math.floor(n/60000);n%=60000;const sec=Math.floor(n/1000);el.innerHTML=`<div>${d}<small>ДНЕЙ</small></div><i>:</i><div>${h}<small>ЧАСОВ</small></div><i>:</i><div>${m}<small>МИНУТ</small></div><i>:</i><div>${sec}<small>СЕКУНД</small></div>`};tick();countdownTimer=setInterval(tick,1000)}
+function settingsOpen(){ $("#cfgTitle").value=data.title;$("#cfgSlug").value=data.slug;$("#cfgUrl").value=localStorage.getItem("ft-url")||"";$("#cfgKey").value=localStorage.getItem("ft-key")||"";$("#cfgEmail").value=localStorage.getItem("ft-email")||"";$("#cfgPassword").value="";$("#settingsDialog").showModal()}
+$("#settingsBtn").onclick=settingsOpen;
+$("#saveSettings").onclick=()=>{data.title=$("#cfgTitle").value;data.slug=$("#cfgSlug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-");localStorage.setItem("ft-url",$("#cfgUrl").value.trim());localStorage.setItem("ft-key",$("#cfgKey").value.trim());localStorage.setItem("ft-email",$("#cfgEmail").value.trim());save();$("#projectTitle").textContent=data.title;connectSupabase();};
+function connectSupabase(){const url=localStorage.getItem("ft-url"),key=localStorage.getItem("ft-key");if(url&&key&&window.supabase){supabaseClient=window.supabase.createClient(url,key);$("#status").textContent="Облако подключено"}else{$("#status").textContent="Локальный режим";supabaseClient=null}}
+$("#publishBtn").onclick=()=>{$("#publishDialog").showModal();$("#publishMessage").textContent=supabaseClient?"Войдите в аккаунт администратора и опубликуйте актуальную версию приглашения.":"Сначала подключите Supabase в ⚙ Настройки. Инструкция по созданию проекта и таблицы находится в README.md.";};
+$("#doPublish").onclick=async()=>{if(!supabaseClient){$("#publishMessage").textContent="Нет подключения к Supabase. Откройте настройки и укажите URL и anon key проекта.";return}const email=localStorage.getItem("ft-email"),password=prompt("Введите пароль администратора Supabase:");if(!email||!password){$("#publishMessage").textContent="Укажите почту администратора в настройках и введите пароль при публикации.";return}$("#publishMessage").textContent="Сохраняем приглашение…";try{let {error:authError}=await supabaseClient.auth.signInWithPassword({email,password});if(authError)throw authError;const user=(await supabaseClient.auth.getUser()).data.user;const payload={slug:data.slug,title:data.title,content:data,owner_id:user.id,published:true,updated_at:new Date().toISOString()};const {error}=await supabaseClient.from("invitations").upsert(payload,{onConflict:"slug"});if(error)throw error;data.published=true;save();const url=location.origin+location.pathname+"?invite="+encodeURIComponent(data.slug);$("#publishMessage").innerHTML=`Опубликовано! Ссылка для гостей:<br><a href="${url}" target="_blank">${url}</a><br><br>Скопируйте ссылку и отправьте гостям.`;}catch(e){$("#publishMessage").textContent="Не удалось опубликовать: "+e.message+" Проверьте SQL-политики и данные подключения."}};
+async function loadPublic(){const slug=new URLSearchParams(location.search).get("invite");if(!slug)return false;connectSupabase();if(!supabaseClient){document.body.innerHTML="<p style='padding:40px;font-family:Arial'>Для просмотра приглашения требуется подключение к базе данных.</p>";return true}const {data:row,error}=await supabaseClient.from("invitations").select("content").eq("slug",slug).eq("published",true).single();if(error||!row){document.body.innerHTML="<p style='padding:40px;font-family:Arial'>Приглашение не найдено или ещё не опубликовано.</p>";return true}data=merge(defaultData,row.content);document.body.innerHTML=`<div id="publicInvite" class="invitation"></div>`;$("#publicInvite").innerHTML=buildPublic();return true}
+function buildPublic(){const temp=document.createElement("div");temp.id="invitation";temp.style.display="none";document.body.appendChild(temp);renderPreview();const html=temp.innerHTML;temp.remove();return html}
+$("#previewBtn").onclick=()=>{const frame=$("#previewFrame");frame.scrollIntoView({behavior:"smooth",block:"center"});frame.classList.toggle("mobile-frame")};
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));$("#previewFrame").classList.toggle("mobile-frame",b.dataset.view==="mobile")});
+$("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(data.slug||"invitation")+".json";a.click();URL.revokeObjectURL(a.href)};
+$("#importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{data=merge(defaultData,JSON.parse(await f.text()));save();nav();renderEditor();$("#projectTitle").textContent=data.title}catch(err){alert("Не удалось прочитать файл JSON")}};
+$("#resetBtn").onclick=()=>{if(confirm("Создать новое приглашение? Текущие данные останутся в резервной копии, если вы её скачали.")){data=structuredClone(defaultData);save();nav();select("cover")}};
+(async()=>{load();connectSupabase();$("#projectTitle").textContent=data.title;nav();renderEditor();renderPreview();await loadPublic()})();

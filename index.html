@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f0e9" />
+  <title>Fairy Tale Builder — конструктор свадебных приглашений</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&family=UnifrakturMaguntia&family=Playfair+Display:wght@400;500;600&family=Marcellus&family=Cinzel:wght@400;500;600&family=Great+Vibes&family=Lora:wght@400;500;600&family=Montserrat:wght@300;400;500;600&family=Poiret+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">f</span><span>fairy tale <small>INVITATION BUILDER</small></span></a>
+      <div class="top-actions">
+        <span id="status" class="status">Локальный режим</span>
+        <button class="btn btn-light" id="previewBtn">Предпросмотр</button>
+        <button class="btn btn-dark" id="publishBtn">Опубликовать</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="side-heading">
+          <div><span class="eyebrow">ВАШ ПРОЕКТ</span><h2 id="projectTitle">Наша свадьба</h2></div>
+          <button class="icon-btn" id="settingsBtn" title="Настройки">⚙</button>
+        </div>
+        <button class="new-project" id="resetBtn">＋ Новое приглашение</button>
+        <div class="side-label">СТРУКТУРА САЙТА</div>
+        <nav id="sectionNav" class="section-nav"></nav>
+        <div class="sidebar-bottom">
+          <div class="tip"><strong>Маленькая подсказка</strong><p>Изменения сохраняются в браузере автоматически. Для публикации подключите Supabase — инструкция внутри проекта.</p></div>
+          <button class="btn btn-outline full" id="exportBtn">Скачать резервную копию</button>
+          <label class="btn btn-outline full import-label">Загрузить копию<input id="importFile" type="file" accept="application/json"></label>
+        </div>
+      </aside>
+
+      <section class="editor-area">
+        <div class="editor-head">
+          <div><span class="eyebrow" id="sectionEyebrow">РЕДАКТИРОВАНИЕ</span><h1 id="sectionTitle">Обложка</h1><p id="sectionDescription">Первое впечатление о вашем празднике.</p></div>
+          <div class="view-switch"><button class="active" data-view="desktop">Компьютер</button><button data-view="mobile">Телефон</button></div>
+        </div>
+        <div id="editor" class="editor-card"></div>
+      </section>
+
+      <section class="preview-area">
+        <div class="preview-label"><span class="live-dot"></span> ЖИВОЙ ПРЕДПРОСМОТР</div>
+        <div id="previewFrame" class="preview-frame desktop-frame">
+          <div id="invitation" class="invitation"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" class="modal">
+    <form method="dialog" id="settingsForm">
+      <div class="modal-head"><div><span class="eyebrow">ПУБЛИКАЦИЯ</span><h2>Настройки проекта</h2></div><button class="icon-btn" value="cancel">×</button></div>
+      <p class="muted">Подключение Supabase позволит сохранять приглашения в облаке и открывать их гостям по публичной ссылке.</p>
+      <label>Название проекта<input id="cfgTitle" placeholder="Наша свадьба"></label>
+      <label>Адрес приглашения (slug)<input id="cfgSlug" placeholder="anna-and-ilya"></label>
+      <label>Supabase Project URL<input id="cfgUrl" placeholder="https://xxxx.supabase.co"></label>
+      <label>Supabase anon key<textarea id="cfgKey" rows="3" placeholder="eyJ..."></textarea></label>
+      <label>Ваша почта администратора<input id="cfgEmail" type="email" placeholder="you@example.com"></label>
+      <label>Пароль администратора<input id="cfgPassword" type="password" placeholder="Пароль аккаунта Supabase"></label>
+      <div class="modal-actions"><button class="btn btn-light" value="cancel">Отмена</button><button class="btn btn-dark" id="saveSettings" value="save">Сохранить настройки</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="publishDialog" class="modal">
+    <form method="dialog" id="publishForm">
+      <div class="modal-head"><div><span class="eyebrow">ВАШ САЙТ</span><h2>Публикация приглашения</h2></div><button class="icon-btn" value="cancel">×</button></div>
+      <div id="publishMessage" class="publish-message">Чтобы опубликовать приглашение и получить общую ссылку, подключите Supabase и войдите под аккаунтом администратора.</div>
+      <div class="modal-actions"><button class="btn btn-light" value="cancel">Закрыть</button><button class="btn btn-dark" id="doPublish" value="publish">Опубликовать</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
