@@ -894,3 +894,49 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   .ft-original-layout .cover-names{top:4.2%!important;font-size:clamp(25px,7.8vw,43px)!important;}
   .ft-original-layout .cover-date{top:91.5%!important;font-size:clamp(20px,6.2vw,32px)!important;}
 }
+
+
+/* Stage 2.1 — reliable text reveal synchronized with the pink frame.
+   Earlier opacity:0!important declarations prevented opacity animations from
+   ever becoming visible. Keep text opaque and reveal it with a clip-path. */
+.ft-original-layout .cover-names,
+.ft-original-layout .cover-date{
+  opacity:1!important;
+  visibility:visible!important;
+  clip-path:inset(0 100% 0 0);
+  animation:ft-cover-plaque-reveal 1.25s ease-out 3.75s both!important;
+  z-index:20!important;
+}
+@keyframes ft-cover-plaque-reveal{
+  from{clip-path:inset(0 100% 0 0);}
+  to{clip-path:inset(0 0 0 0);}
+}
+
+/* Hanging decorations form a descending diagonal: lower-left cloud,
+   centered moon slightly higher, and upper-right cloud. */
+.ft-original-layout .ft-cloud{
+  width:clamp(175px,62%,225px)!important;
+  max-height:62%!important;
+}
+.ft-original-layout .ft-cloud-left{
+  left:-3%!important;
+  right:auto!important;
+  top:16%!important;
+}
+.ft-original-layout .ft-moon-pendant{
+  left:calc(50% - 36px)!important;
+  top:7%!important;
+  width:72px!important;
+  height:48%!important;
+}
+.ft-original-layout .ft-cloud-right{
+  right:-3%!important;
+  left:auto!important;
+  top:0%!important;
+}
+@media(max-width:700px){
+  .ft-original-layout .ft-cloud{width:62%!important;max-height:62%!important;}
+  .ft-original-layout .ft-cloud-left{left:-3%!important;top:16%!important;}
+  .ft-original-layout .ft-moon-pendant{left:calc(50% - 36px)!important;top:7%!important;width:72px!important;height:48%!important;}
+  .ft-original-layout .ft-cloud-right{right:-3%!important;top:0!important;}
+}
