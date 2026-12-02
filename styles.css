@@ -848,3 +848,45 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   .ft-original-layout .cover-names,
   .ft-original-layout .cover-date{opacity:1;}
 }
+
+
+/* Stage 2.0 — guarantee the cover names/date remain visible; enlarge the moon pendant. */
+.ft-original-layout .ft-moon-pendant{
+  left:calc(50% - 31px)!important;
+  width:62px!important;
+  height:43%!important;
+  top:1%!important;
+}
+.ft-original-layout .cover-names,
+.ft-original-layout .cover-date{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  animation:none!important;
+  transform:none!important;
+  z-index:20!important;
+  pointer-events:none!important;
+}
+.ft-original-layout .cover-names{
+  top:4.2%!important;
+  left:9%!important;
+  right:9%!important;
+  height:6.5%!important;
+  color:#513b31!important;
+  font-size:clamp(25px,7.8vw,48px)!important;
+  text-shadow:0 1px 2px #fff8e9!important;
+}
+.ft-original-layout .cover-date{
+  top:91.5%!important;
+  left:9%!important;
+  right:9%!important;
+  height:6.5%!important;
+  color:#513b31!important;
+  font-size:clamp(20px,6.2vw,37px)!important;
+  text-shadow:0 1px 2px #fff8e9!important;
+}
+@media(max-width:700px){
+  .ft-original-layout .ft-moon-pendant{left:calc(50% - 31px)!important;width:62px!important;height:43%!important;top:1%!important;}
+  .ft-original-layout .cover-names{top:4.2%!important;font-size:clamp(25px,7.8vw,43px)!important;}
+  .ft-original-layout .cover-date{top:91.5%!important;font-size:clamp(20px,6.2vw,32px)!important;}
+}
