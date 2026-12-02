@@ -1139,3 +1139,8 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-original-layout .ft-welcome-text.ft-user-positioned{
   z-index:5!important;
 }
+
+
+/* Welcome scene: dancing couple placed at the foot of the lantern-lit scene. */
+.ft-original-layout .ft-welcome-scene .ft-dancing-couple{top:auto!important;bottom:8px!important;left:50%!important;transform:translateX(-50%)!important;width:238px!important;height:278px!important;object-fit:contain!important;}
+@media(max-width:700px){.ft-original-layout .ft-welcome-scene .ft-dancing-couple{width:218px!important;height:255px!important;bottom:6px!important;}}
