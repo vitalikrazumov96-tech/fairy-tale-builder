@@ -1103,3 +1103,13 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 @media(prefers-reduced-motion:reduce){
   .ft-original-layout .ft-marquee-track{animation:none!important;}
 }
+
+
+/* Lombardina Initial One — hosted font file; personal-use licence noted by source. */
+@font-face{
+  font-family:"Lombardina Initial One";
+  src:url("https://fontsforyou.com/fonts/l/LombardinaInitialOne.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
