@@ -11,7 +11,7 @@ const defaultData = {
   contacts:{title:"Контакты",text:"По всем вопросам можно обращаться:",name:"Организатор",phone:"",telegram:""},
   footer:{signoff:"С любовью,"},
   visibility:{welcome:true,venue:true,schedule:true,dress:true,rsvp:true,wishes:true,countdown:true,contacts:true},
-  theme:{background:"#f7f2eb",accent:"#929783",fonts:{names:"unifraktur",date:"unifraktur",headings:"cormorant",body:"manrope",marquee:"unifraktur"},fontSizes:{names:42,date:36,headings:32,body:16}}
+  theme:{background:"#f7f2eb",accent:"#929783",colors:{welcomeText:"#f4e7ca"},fonts:{names:"unifraktur",date:"unifraktur",headings:"cormorant",body:"manrope",marquee:"unifraktur"},fontSizes:{names:42,date:36,headings:32,body:16}}
 };
 let data = structuredClone(defaultData);
 let active = "cover";
@@ -69,7 +69,7 @@ function renderEditor(){
  $("#visibleToggle")?.addEventListener("change",e=>{data.visibility[active]=e.target.checked;save();nav()});
  $("#addSchedule")?.addEventListener("click",()=>{data.schedule.items.push({time:"12:00",name:"Новое событие"});renderEditor();save()});
 }
-function setPath(o,p,v){const a=p.split(".");let x=o;while(a.length>1)x=x[a.shift()];x[a[0]]=v}
+function setPath(o,p,v){const a=p.split(".");let x=o;while(a.length>1){const k=a.shift();if(!x[k]||typeof x[k]!=="object")x[k]={};x=x[k]}x[a[0]]=v}
 function section(id,content,extra=""){if(data.visibility[id]===false)return"";return `<section class="invite-section ${extra}">${content}</section>`}
 function botanical(kind="branch"){
  const paths = {
