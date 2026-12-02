@@ -71,7 +71,8 @@ function renderEditor(){
  $("#visibleToggle")?.addEventListener("change",e=>{data.visibility[active]=e.target.checked;save();nav()});
  $("#addSchedule")?.addEventListener("click",()=>{data.schedule.items.push({time:"12:00",name:"Новое событие"});renderEditor();save()});
 }
-function setPath(o,p,v){const a=p.split(".");let x=o;while(a.length>1){const k=a.shift();if(!x[k]||typeof x[k]!=="object")x[k]={};x=x[k]}x[a[0]]=v}
+document.addEventListener("click",async e=>{const button=e.target.closest(".ft-welcome-play");if(!button)return;const container=button.closest(".ft-welcome-music");const audio=container?.querySelector(".ft-welcome-audio");if(!audio)return;e.preventDefault();if(audio.paused){try{await audio.play();button.setAttribute("aria-label","Остановить музыку");button.classList.add("is-playing");}catch(err){button.setAttribute("aria-label","Не удалось воспроизвести музыку");}}else{audio.pause();button.setAttribute("aria-label","Воспроизвести музыку");button.classList.remove("is-playing");}});
+ function setPath(o,p,v){const a=p.split(".");let x=o;while(a.length>1){const k=a.shift();if(!x[k]||typeof x[k]!=="object")x[k]={};x=x[k]}x[a[0]]=v}
 function section(id,content,extra=""){if(data.visibility[id]===false)return"";return `<section class="invite-section ${extra}">${content}</section>`}
 function botanical(kind="branch"){
  const paths = {
@@ -113,7 +114,7 @@ function renderPreview(){
    </div>
  </section>`;
  html+=section("welcome",`<div class="ft-original-scene ft-welcome-scene">
-   <div class="ft-welcome-music">${c.music?`<a href="${esc(c.music)}" target="_blank" rel="noopener" aria-label="Воспроизвести музыку"><img class="ft-welcome-play-image" src="${asset('music-play.png')}" alt="Воспроизвести музыку" style="${coverPlayImageStyle()}"/></a>`:`<span><img class="ft-welcome-play-image" src="${asset('music-play.png')}" alt="" style="${coverPlayImageStyle()}"/></span>`}</div>
+   <div class="ft-welcome-music">${c.music?`<audio class="ft-welcome-audio" src="${esc(c.music)}" preload="none"></audio><button type="button" class="ft-welcome-play" aria-label="Воспроизвести музыку" style="position:absolute;inset:0 auto auto 0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;"><img class="ft-welcome-play-image" src="${asset('music-play.png')}" alt="" style="${coverPlayImageStyle()}"/></button>`:`<span><img class="ft-welcome-play-image" src="${asset('music-play.png')}" alt="" style="${coverPlayImageStyle()}"/></span>`}</div>
    <img class="ft-dancing-couple" src="${asset('dancing-couple.png')}" alt="Пара танцует" style="${coupleImageStyle()}"/>
    <img class="ft-welcome-trumpet" src="${asset('trumpet.png')}" alt="" style="${decorationImageStyle('welcomeTrumpet')}"/>
    <img class="ft-welcome-note ft-note-one" src="${asset('music-note-1.png')}" alt="" style="${decorationImageStyle('welcomeNoteOne')}"/>
