@@ -31,7 +31,54 @@ const sections = [
 ];
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const val = (obj,path) => path.split(".").reduce((a,k)=>a?.[k],obj);
-function save(){localStorage.setItem("fairytale-builder-data",JSON.stringify(data)); renderPreview();}
+let cloudUser=null,cloudReady=false,cloudSaveTimer=null;
+function save(){localStorage.setItem("fairytale-builder-data",JSON.stringify(data));renderPreview();if(cloudReady)scheduleCloudSave();}
+function scheduleCloudSave(){clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(()=>saveCloudDraft(),1200);}
+async function saveCloudDraft(){
+ if(!cloudReady||!supabaseClient||!cloudUser)return;
+ $("#status").textContent="Сохраняем в облако…";
+ try{
+  const slug=data.slug||"our-wedding";
+  const {data:existing,error:readError}=await supabaseClient.from("invitations").select("owner_id,published").eq("slug",slug).maybeSingle();
+  if(readError)throw readError;
+  if(existing&&existing.owner_id!==cloudUser.id)throw new Error("Этот адрес приглашения уже принадлежит другому аккаунту. Измените slug в настройках.");
+  const payload={slug,title:data.title,content:data,owner_id:cloudUser.id,published:existing?.published??false,updated_at:new Date().toISOString()};
+  const result=existing
+   ?await supabaseClient.from("invitations").update(payload).eq("slug",slug)
+   :await supabaseClient.from("invitations").insert(payload);
+  if(result.error)throw result.error;
+  $("#status").textContent="Облако синхронизировано";
+ }catch(e){cloudReady=false;$("#status").textContent="Ошибка облачной синхронизации";console.error("Cloud save failed:",e.message);}
+}
+async function initializeCloudSync(hadLocalData){
+ if(!supabaseClient)return;
+ const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+ if(sessionError)throw sessionError;
+ const user=sessionData.session?.user;
+ if(!user){cloudReady=false;cloudUser=null;$("#status").textContent="Облако подключено · требуется вход";return;}
+ cloudUser=user;
+ $("#status").textContent="Проверяем облачную копию…";
+ const {data:row,error}=await supabaseClient.from("invitations").select("content,owner_id").eq("slug",data.slug||"our-wedding").maybeSingle();
+ if(error)throw error;
+ if(row&&row.owner_id!==user.id)throw new Error("Приглашение с таким адресом принадлежит другому аккаунту.");
+ if(row){
+  const cloudData=merge(defaultData,row.content);
+  const localJson=JSON.stringify(data),cloudJson=JSON.stringify(cloudData);
+  if(hadLocalData&&localJson!==cloudJson){
+   const useCloud=confirm("В облаке уже есть сохранённый проект, и он отличается от версии на этом устройстве.\n\nНажмите «ОК», чтобы загрузить облачную версию на это устройство.\nНажмите «Отмена», чтобы отправить текущую локальную версию в облако.");
+   if(useCloud)data=cloudData;
+   else{cloudReady=true;await saveCloudDraft();return;}
+  }else data=cloudData;
+ }else{
+  // First connection: preserve and upload the existing local project.
+  cloudReady=true;
+  await saveCloudDraft();
+  return;
+ }
+ localStorage.setItem("fairytale-builder-data",JSON.stringify(data));
+ cloudReady=true;
+ $("#status").textContent="Облако синхронизировано";
+}
 function load(){try{const d=JSON.parse(localStorage.getItem("fairytale-builder-data"));if(d){data=merge(defaultData,d);if(data.couple?.bride==="Анна"&&data.couple?.groom==="Илья"&&data.couple?.date==="2027-07-07"){data.couple.bride="Екатерина";data.couple.groom="Виталий";data.couple.date="2027-08-20";data.couple.dateText="20 августа 2027";}}}catch(e){}}
 function merge(a,b){if(Array.isArray(a))return Array.isArray(b)?b:a;if(a&&typeof a==="object"){const o={...a};for(const k in b||{})o[k]=k in a?merge(a[k],b[k]):b[k];return o}return b??a}
 function nav(){ $("#sectionNav").innerHTML=sections.map(([id,n,name])=>`<button class="nav-item ${active===id?"active":""}" data-section="${id}"><span class="num">${n}</span>${name}${data.visibility[id]===false?'<span class="hidden-tag">СКРЫТ</span>':""}</button>`).join(""); document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>select(b.dataset.section));}
@@ -170,8 +217,25 @@ function applyTypographySizes(){
 let countdownTimer;function startCountdown(){clearInterval(countdownTimer);const tick=()=>{const el=$("#countdown");if(!el)return;const target=new Date((data.couple.date||"2027-07-07")+"T15:00:00");let n=Math.max(0,target-new Date());const d=Math.floor(n/86400000);n%=86400000;const h=Math.floor(n/3600000);n%=3600000;const m=Math.floor(n/60000);n%=60000;const sec=Math.floor(n/1000);el.innerHTML=`<div>${d}<small>ДНЕЙ</small></div><i>:</i><div>${h}<small>ЧАСОВ</small></div><i>:</i><div>${m}<small>МИНУТ</small></div><i>:</i><div>${sec}<small>СЕКУНД</small></div>`};tick();countdownTimer=setInterval(tick,1000)}
 function settingsOpen(){ $("#cfgTitle").value=data.title;$("#cfgSlug").value=data.slug;$("#cfgUrl").value=localStorage.getItem("ft-url")||"";$("#cfgKey").value=localStorage.getItem("ft-key")||"";$("#cfgEmail").value=localStorage.getItem("ft-email")||"";$("#cfgPassword").value="";$("#settingsDialog").showModal()}
 $("#settingsBtn").onclick=settingsOpen;
-$("#saveSettings").onclick=()=>{data.title=$("#cfgTitle").value;data.slug=$("#cfgSlug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-");localStorage.setItem("ft-url",$("#cfgUrl").value.trim());localStorage.setItem("ft-key",$("#cfgKey").value.trim());localStorage.setItem("ft-email",$("#cfgEmail").value.trim());save();$("#projectTitle").textContent=data.title;connectSupabase();};
-function connectSupabase(){const url=localStorage.getItem("ft-url"),key=localStorage.getItem("ft-key");if(url&&key&&window.supabase){supabaseClient=window.supabase.createClient(url,key);$("#status").textContent="Облако подключено"}else{$("#status").textContent="Локальный режим";supabaseClient=null}}
+$("#saveSettings").onclick=async()=>{
+ data.title=$("#cfgTitle").value;
+ data.slug=$("#cfgSlug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-");
+ localStorage.setItem("ft-url",$("#cfgUrl").value.trim());
+ localStorage.setItem("ft-key",$("#cfgKey").value.trim());
+ localStorage.setItem("ft-email",$("#cfgEmail").value.trim());
+ const password=$("#cfgPassword").value;$("#cfgPassword").value="";
+ save();$("#projectTitle").textContent=data.title;connectSupabase();
+ if(!supabaseClient)return;
+ try{
+  if(password){
+   const {error}=await supabaseClient.auth.signInWithPassword({email:localStorage.getItem("ft-email"),password});
+   if(error)throw error;
+  }
+  await initializeCloudSync(!!localStorage.getItem("fairytale-builder-data"));
+  nav();renderEditor();renderPreview();
+ }catch(e){cloudReady=false;$("#status").textContent="Ошибка подключения к облаку";alert("Не удалось включить синхронизацию: "+e.message);}
+};
+function connectSupabase(){const url=localStorage.getItem("ft-url"),key=localStorage.getItem("ft-key");if(url&&key&&window.supabase){supabaseClient=window.supabase.createClient(url,key);$("#status").textContent="Облако подключено · проверяем вход"}else{$("#status").textContent="Локальный режим";supabaseClient=null;cloudReady=false;cloudUser=null}}
 $("#publishBtn").onclick=()=>{$("#publishDialog").showModal();$("#publishMessage").textContent=supabaseClient?"Войдите в аккаунт администратора и опубликуйте актуальную версию приглашения.":"Сначала подключите Supabase в ⚙ Настройки. Инструкция по созданию проекта и таблицы находится в README.md.";};
 $("#doPublish").onclick=async()=>{if(!supabaseClient){$("#publishMessage").textContent="Нет подключения к Supabase. Откройте настройки и укажите URL и anon key проекта.";return}const email=localStorage.getItem("ft-email"),password=prompt("Введите пароль администратора Supabase:");if(!email||!password){$("#publishMessage").textContent="Укажите почту администратора в настройках и введите пароль при публикации.";return}$("#publishMessage").textContent="Сохраняем приглашение…";try{let {error:authError}=await supabaseClient.auth.signInWithPassword({email,password});if(authError)throw authError;const user=(await supabaseClient.auth.getUser()).data.user;const payload={slug:data.slug,title:data.title,content:data,owner_id:user.id,published:true,updated_at:new Date().toISOString()};const {error}=await supabaseClient.from("invitations").upsert(payload,{onConflict:"slug"});if(error)throw error;data.published=true;save();const url=location.origin+location.pathname+"?invite="+encodeURIComponent(data.slug);$("#publishMessage").innerHTML=`Опубликовано! Ссылка для гостей:<br><a href="${url}" target="_blank">${url}</a><br><br>Скопируйте ссылку и отправьте гостям.`;}catch(e){$("#publishMessage").textContent="Не удалось опубликовать: "+e.message+" Проверьте SQL-политики и данные подключения."}};
 async function loadPublic(){const slug=new URLSearchParams(location.search).get("invite");if(!slug)return false;connectSupabase();if(!supabaseClient){document.body.innerHTML="<p style='padding:40px;font-family:Arial'>Для просмотра приглашения требуется подключение к базе данных.</p>";return true}const {data:row,error}=await supabaseClient.from("invitations").select("content").eq("slug",slug).eq("published",true).single();if(error||!row){document.body.innerHTML="<p style='padding:40px;font-family:Arial'>Приглашение не найдено или ещё не опубликовано.</p>";return true}data=merge(defaultData,row.content);document.body.innerHTML=`<div id="publicInvite" class="invitation"></div>`;$("#publicInvite").innerHTML=buildPublic();return true}
@@ -181,4 +245,10 @@ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{document.quer
 $("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(data.slug||"invitation")+".json";a.click();URL.revokeObjectURL(a.href)};
 $("#importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{data=merge(defaultData,JSON.parse(await f.text()));save();nav();renderEditor();$("#projectTitle").textContent=data.title}catch(err){alert("Не удалось прочитать файл JSON")}};
 $("#resetBtn").onclick=()=>{if(confirm("Создать новое приглашение? Текущие данные останутся в резервной копии, если вы её скачали.")){data=structuredClone(defaultData);save();nav();select("cover")}};
-(async()=>{load();connectSupabase();$("#projectTitle").textContent=data.title;nav();renderEditor();renderPreview();await loadPublic()})();
+(async()=>{
+ const hadLocalData=!!localStorage.getItem("fairytale-builder-data");
+ load();connectSupabase();
+ if(await loadPublic())return;
+ try{await initializeCloudSync(hadLocalData);}catch(e){cloudReady=false;$("#status").textContent="Ошибка облачной синхронизации";console.error("Cloud sync init failed:",e.message);}
+ $("#projectTitle").textContent=data.title;nav();renderEditor();renderPreview();
+})();
