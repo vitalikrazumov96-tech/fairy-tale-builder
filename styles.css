@@ -1185,3 +1185,32 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 @media(min-width:701px) and (max-width:1100px){
   .sidebar{height:calc(100vh - 76px);min-height:0;overflow-y:auto}
 }
+
+/* Mobile/tablet preview: open the hidden preview as a focused screen. */
+@media(max-width:1100px){
+  .workspace.preview-open .preview-area{
+    display:flex!important;
+    position:fixed;
+    top:76px;
+    right:0;
+    bottom:0;
+    left:0;
+    z-index:20;
+    grid-column:auto;
+    padding:16px 12px;
+    overflow:auto;
+    overscroll-behavior:contain;
+  }
+  .workspace.preview-open .sidebar,
+  .workspace.preview-open .editor-area{display:none!important;}
+  .workspace.preview-open .preview-frame{
+    width:100%;
+    height:calc(100dvh - 132px);
+    min-height:0;
+    flex:0 0 auto;
+  }
+}
+@media(max-width:700px){
+  .workspace.preview-open .preview-area{top:65px;padding:12px 8px;}
+  .workspace.preview-open .preview-frame{height:calc(100dvh - 112px);}
+}
