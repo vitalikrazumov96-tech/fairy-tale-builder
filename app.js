@@ -243,7 +243,33 @@ function renderPreview(){
    <div class="ft-contact-card"><div class="ft-contact-name">${esc(data.contacts.name)}</div><div class="ft-contact-details">${data.contacts.phone?`<a href="tel:${esc(data.contacts.phone)}">${esc(data.contacts.phone)}</a>`:''}${data.contacts.telegram?`<a href="${esc(data.contacts.telegram.startsWith('http')?data.contacts.telegram:'https://t.me/'+data.contacts.telegram.replace(/^@/,''))}" target="_blank" rel="noopener">${esc(data.contacts.telegram)}</a>`:''}</div></div>
  </div>`,`ft-contacts`);
  html+=`<footer class="ft-footer"><img class="ft-footer-frame" src="${asset('final-frame.png')}" alt=""/><div class="ft-footer-notes"><img src="${asset('music-note-1.png')}" alt=""/><img src="${asset('music-note-2.png')}" alt=""/><img src="${asset('music-notes.png')}" alt=""/></div><div class="ft-footer-names">${esc(c.bride)} <i>&</i> ${esc(c.groom)}</div><div class="ft-footer-date">${esc(c.dateText)}</div><div class="ft-footer-sign">${esc(data.footer.signoff)}</div><div class="ft-footer-last">СПАСИБО, ЧТО БУДЕТЕ С НАМИ!</div></footer></div>`;
- $("#invitation").innerHTML=html;const venueSection=$("#invitation .ft-venue");if(venueSection){venueSection.style.setProperty("--ft-landscape-strip-top",`${Number(data.theme.landscapeStripTop??0)}px`);venueSection.style.setProperty("--ft-landscape-strip-size",`${Number(data.theme.landscapeStripSize??150)}px`);}applyTypographySizes();startCountdown();
+ $("#invitation").innerHTML=html;
+ const timeline=$("#invitation .ft-timeline");
+ if(timeline){
+  const apple=timeline.querySelector(".ft-timeline-apple");
+  if(apple){
+   apple.style.position="absolute";
+   apple.style.left="79px";
+   apple.style.top="0px";
+   apple.style.margin="0";
+   apple.style.transform="translateY(0px)";
+   const moveApple=()=>{
+    const rect=timeline.getBoundingClientRect();
+    const viewportHeight=window.innerHeight||document.documentElement.clientHeight||800;
+    const travel=Math.max(0,rect.height-apple.getBoundingClientRect().height);
+    const progress=Math.max(0,Math.min(1,(viewportHeight*0.55-rect.top)/Math.max(1,rect.height)));
+    apple.style.transform="translateY("+Math.round(travel*progress)+"px)";
+   };
+   if(!window.__ftTimelineAppleBound){
+    window.__ftTimelineAppleBound=true;
+    document.addEventListener("scroll",moveApple,true);
+    window.addEventListener("scroll",moveApple,{passive:true});
+    window.addEventListener("resize",moveApple);
+   }
+   moveApple();
+  }
+ }
+ const venueSection=$("#invitation .ft-venue");if(venueSection){venueSection.style.setProperty("--ft-landscape-strip-top",`${Number(data.theme.landscapeStripTop??0)}px`);venueSection.style.setProperty("--ft-landscape-strip-size",`${Number(data.theme.landscapeStripSize??150)}px`);}applyTypographySizes();startCountdown();
 }
 
 function applyTypographySizes(){
