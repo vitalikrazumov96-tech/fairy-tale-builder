@@ -315,7 +315,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-welcome h2{font-size:42px!important;color:#fff0d0!important;margin:13px auto 18px!important;}
 .ft-welcome p{color:#f4e7ca!important;max-width:258px!important;}
 .ft-venue{min-height:833px;background:#0b1528 url('assets/original/scene-forest.jpg') center/cover no-repeat!important;color:#f5e8c8;}
-.ft-venue-scene{width:100%;min-height:833px;padding:170px 30px 60px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ft-original-layout .ft-venue-scene{position:relative;}.ft-venue-scene{width:100%;min-height:833px;padding:170px 30px 60px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .ft-venue-marker{font:50px/1 Georgia,serif;color:#f2d69f;margin-bottom:20px;text-shadow:0 2px 8px #0009;}
 .ft-venue h2{font-size:38px!important;color:#f9ebc9!important;}
 .ft-venue-name{font:italic 22px/1.3 var(--ft-font-headings,"Cormorant Garamond",serif);color:#fff0cf;margin:8px auto 15px;}
