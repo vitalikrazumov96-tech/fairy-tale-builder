@@ -1369,12 +1369,15 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   border:0;border-radius:0;box-shadow:none;background:transparent;
 }
 .ft-original-layout .ft-dress-arrow{
-  pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:27px;height:27px;
+  pointer-events:auto!important;position:absolute;z-index:5;top:50%;transform:translateY(-50%);
+  width:30px;height:30px;min-width:30px;min-height:30px;
   border:1px solid #d9c99f;border-radius:50%;background:#07142be8;color:#f6e8c9;
   font:24px/20px Georgia,serif;cursor:pointer;display:grid;place-items:center;padding:0;
+  opacity:1;visibility:visible;
 }
-.ft-original-layout .ft-dress-prev{left:-13px;}
-.ft-original-layout .ft-dress-next{right:-13px;}
+.ft-original-layout .ft-dress-carousel-image{pointer-events:none;}
+.ft-original-layout .ft-dress-prev{left:12px;}
+.ft-original-layout .ft-dress-next{right:12px;}
 .ft-original-layout .ft-dress-carousel-count{
   pointer-events:none;position:absolute;bottom:-21px;left:0;right:0;text-align:center;
   color:#f6e8c9;font:10px Manrope,sans-serif;text-shadow:0 1px 4px #000;
