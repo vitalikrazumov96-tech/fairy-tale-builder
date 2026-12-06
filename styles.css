@@ -1370,7 +1370,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 }
 .ft-original-layout .ft-dress-arrow{
   pointer-events:auto!important;position:absolute!important;z-index:6!important;
-  top:42%!important;transform:translateY(-50%)!important;
+  top:var(--ft-dress-arrow-top,42%)!important;transform:translateY(-50%)!important;
   width:24px!important;height:38px!important;min-width:24px!important;min-height:38px!important;
   margin:0!important;padding:0!important;
   border:0!important;border-radius:0!important;background:transparent!important;
