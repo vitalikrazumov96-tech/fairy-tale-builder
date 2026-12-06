@@ -1297,17 +1297,19 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 /* A small apple travels down the timeline as the guest scrolls through it. */
 .ft-original-layout .ft-timeline{position:relative!important;}
 .ft-original-layout .ft-timeline-apple{
-  position:sticky!important;
-  top:42vh!important;
+  position:absolute!important;
+  left:79px!important;
+  top:0!important;
   display:block!important;
   width:38px!important;
   height:42px!important;
-  margin:0 0 -42px 79px!important;
+  margin:0!important;
   z-index:5!important;
   overflow:visible!important;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.22));
   pointer-events:none!important;
+  will-change:transform;
 }
 @media(max-width:700px){
-  .ft-original-layout .ft-timeline-apple{top:38vh!important;width:32px!important;height:36px!important;margin:0 0 -36px 82px!important;}
+  .ft-original-layout .ft-timeline-apple{left:82px!important;width:32px!important;height:36px!important;}
 }
