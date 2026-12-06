@@ -215,7 +215,7 @@ function renderPreview(){
    ${v.mapUrl?`<a class="ft-original-button ft-venue-button" style="${venueElementStyle("button")}" href="${esc(v.mapUrl)}" target="_blank" rel="noopener">${esc(v.mapLabel||'КАК ДОБРАТЬСЯ?')}</a>`:`<span class="ft-original-button ft-venue-button" style="${venueElementStyle("button")}">${esc(v.mapLabel||'ЛОКАЦИЯ')}</span>`}
  </div><img class="ft-landscape-transition" src="${asset('landscape-strip.png')}" alt="" aria-hidden="true"/>`,`ft-venue`);
  html+=section("schedule",`<div class="ft-original-scene ft-schedule-scene">
-   <div class="ft-overline">ЧТО ВЫ ЗАБЫЛИ НА НАШЕМ БОЛОТЕ?</div><h2>${esc(data.schedule.title)}</h2>
+   <h2>${esc(data.schedule.title)}</h2>
    <div class="ft-timeline">${data.schedule.items.map((x,i)=>`<div class="ft-time-row"><span class="ft-time">${esc(x.time)}</span><span class="ft-time-marker">●</span><span class="ft-time-name">${esc(x.name)}</span></div>`).join('')}</div>
    <div class="ft-schedule-footer">✧　♬　✧　♬　✧</div>
  </div>`,`ft-schedule`);
