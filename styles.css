@@ -325,12 +325,10 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-schedule{min-height:1150px;background:#23334a url('assets/original/scene-snowwhite.jpg') center/cover no-repeat!important;color:#f8e9c7;}
 .ft-schedule-scene{width:100%;min-height:1150px;padding:320px 34px 65px;background:linear-gradient(180deg,#07132900 0%,#07132922 36%,#071329e8 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
 .ft-schedule h2{font-size:42px!important;color:#fff0d1!important;margin-bottom:32px!important;}
-.ft-timeline{width:100%;max-width:245px;position:relative;margin:0 auto;}
-.ft-timeline:before{content:"";position:absolute;left:86px;top:4px;bottom:4px;width:1px;background:#d4b98188;}
+.ft-timeline{width:100%;max-width:245px;position:relative;margin:30px auto 0;left:0;right:0;}
+.ft-timeline:before{content:"";position:absolute;left:98px;top:4px;bottom:4px;width:1px;background:#d4b98188;}
 .ft-time-row{display:grid;grid-template-columns:66px 40px 1fr;align-items:center;gap:12px;min-height:118px;text-align:left;position:relative;}
-.ft-time{font:22px/1.1 var(--ft-font-headings,"Cormorant Garamond",serif);color:#f9e9c5;}
-.ft-time-marker{width:40px;height:40px;display:grid;place-items:center;color:#f4d99e;font-size:23px;background:#17233c;border:1px solid #c5a873;border-radius:50%;z-index:1;}
-.ft-time-name{font:10px/1.5 Manrope,sans-serif;letter-spacing:.7px;color:#fff0d2;}
+.ft-time-marker{width:40px;height:40px;display:grid;place-items:center;color:#f4d99e;font-size:12px;font-weight:900;line-height:1;background:transparent;border:0;border-radius:0;z-index:1;}
 .ft-schedule-footer{margin-top:30px;color:#e6c88f;font:24px Georgia,serif;letter-spacing:3px;}
 .ft-dress{min-height:865px;background:#07142b url('assets/original/texture-starfield.png') center/320px auto repeat!important;color:#f5e6c5;}
 .ft-dress-scene{width:100%;min-height:865px;padding:55px 25px 45px;background:linear-gradient(180deg,#08142b44,#08142bdc);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;}
