@@ -1,7 +1,7 @@
 const defaultData = {
   title:"Наша свадьба", slug:"our-wedding", published:false,
-  couple:{bride:"Екатерина",groom:"Виталий",date:"2027-08-20",dateText:"20 августа 2027",music:"",coverImage:""},
-  welcome:{kicker:"ПРИГЛАШАЕМ ВАС НА НАШУ СВАДЬБУ!",title:"Друзья и родные!",text:"Мы сказали друг другу «да» и зовём вас разделить с нами этот особенный день. Будем счастливы видеть вас рядом!"},
+  couple:{bride:"Екатерина",groom:"Виталий",date:"2027-08-20",dateText:"20.08.2027",music:"https://www.image2url.com/r2/default/audio/1796245065613-725220e1-c5a6-4242-af8c-9fa7db03868f.m4a",coverImage:""},
+  welcome:{kicker:"",title:"Друзья и родные!",text:"Мы сказали друг другу «да» и зовём вас разделить с нами этот особенный день. Будем счастливы видеть вас рядом!"},
   venue:{title:"Место встречи",name:"Название площадки",address:"Адрес площадки, город",mapUrl:"",mapLabel:"КАК ДОБРАТЬСЯ?"},
   schedule:{title:"Тайминг",subtitle:"ПЛАН НАШЕГО ДНЯ",items:[{time:"14:30",name:"Сбор гостей"},{time:"15:30",name:"Церемония"},{time:"16:30",name:"Банкет"},{time:"21:00",name:"Торт"},{time:"23:00",name:"Завершение вечера"}]},
   dress:{title:"Дресс-код",text:"Поддержите атмосферу нашего дня",colors:["#d9c8bc","#a8aa9a","#e8dfd1","#8c766d","#c3b6a2"]},
@@ -11,7 +11,22 @@ const defaultData = {
   contacts:{title:"Контакты",text:"По всем вопросам можно обращаться:",name:"Организатор",phone:"",telegram:""},
   footer:{signoff:"С любовью,"},
   visibility:{welcome:true,venue:true,schedule:true,dress:true,rsvp:true,wishes:true,countdown:true,contacts:true},
-  theme:{background:"#f7f2eb",accent:"#929783",colors:{welcomeText:"#f4e7ca",welcomeTitle:"#fff0d0"},fonts:{names:"unifraktur",date:"unifraktur",headings:"cormorant",body:"manrope",marquee:"unifraktur"},fontSizes:{names:42,date:36,headings:32,body:16}}
+  theme:{
+    background:"#f7f2eb",accent:"#929783",
+    colors:{welcomeText:"#08162f",welcomeTitle:"#231f1f"},
+    fonts:{names:"greatvibes",date:"greatvibes",headings:"greatvibes",body:"greatvibes",marquee:"greatvibes"},
+    fontSizes:{names:28,date:36,headings:29,body:19},
+    textPositions:{names:{top:50},date:{bottom:60},welcomeTitle:{}},
+    imageSizes:{dancingCouple:418,welcomeTrumpet:150,welcomeNoteOne:34,welcomeNoteTwo:28,welcomeNoteThree:45,coverPlay:65},
+    imagePositions:{
+      dancingCouple:{top:275},
+      welcomeNoteOne:{top:57,right:122},
+      welcomeTrumpet:{right:165,top:102,bottom:13},
+      welcomeNoteTwo:{top:14,right:89},
+      welcomeNoteThree:{right:28,top:62},
+      coverPlay:{top:27,right:226,bottom:19}
+    }
+  }
 };
 let data = structuredClone(defaultData);
 let active = "cover";
