@@ -248,7 +248,7 @@ function renderPreview(){
  html+=section("dress",`<div class="ft-original-scene ft-dress-scene">
    <img class="ft-dress-mirror-art" src="${asset('ornament-mirror.png')}" alt="Сказочное зеркало"/>
    <h2 class="ft-dress-title" style="${dressElementStyle("title")}">${esc(data.dress.title)}</h2><p class="ft-dress-text" style="${dressElementStyle("text")}">${esc(data.dress.text)}</p>
-   <div class="ft-dress-carousel" aria-label="Фотографии гостей в дресс-коде">${(data.dress.photos||[]).length?`<button type="button" class="ft-dress-arrow ft-dress-prev" data-dress-carousel-step="-1" aria-label="Предыдущее фото">‹</button><img class="ft-dress-carousel-backdrop" src="${data.dress.photos[0]}" alt="" aria-hidden="true"><img class="ft-dress-carousel-image" src="${data.dress.photos[0]}" alt="Пример образа в дресс-коде" style="transform:scale(${Number(data.theme?.dressPhotoScale??80)/100})"><button type="button" class="ft-dress-arrow ft-dress-next" data-dress-carousel-step="1" aria-label="Следующее фото">›</button><div class="ft-dress-carousel-count">1 / ${(data.dress.photos||[]).length}</div>`:`<div class="ft-dress-carousel-empty">ФОТОГРАФИИ<br>ОБРАЗОВ</div>`}</div>
+   <div class="ft-dress-carousel" aria-label="Фотографии гостей в дресс-коде">${(data.dress.photos||[]).length?`<button type="button" class="ft-dress-arrow ft-dress-prev" data-dress-carousel-step="-1" aria-label="Предыдущее фото">‹</button><img class="ft-dress-carousel-image" src="${data.dress.photos[0]}" alt="Пример образа в дресс-коде" style="transform:scale(${Number(data.theme?.dressPhotoScale??80)/100})"><button type="button" class="ft-dress-arrow ft-dress-next" data-dress-carousel-step="1" aria-label="Следующее фото">›</button><div class="ft-dress-carousel-count">1 / ${(data.dress.photos||[]).length}</div>`:`<div class="ft-dress-carousel-empty">ФОТОГРАФИИ<br>ОБРАЗОВ</div>`}</div>
    <div class="ft-original-palette" style="--ft-dress-palette-top:${Number(data.theme?.dressPaletteTop??0)}px">${data.dress.colors.map(x=>`<span style="background:${esc(x)}"></span>`).join('')}</div>
  </div>`,`ft-dress`);
  html+=section("rsvp",`<div class="ft-original-scene ft-rsvp-scene">
@@ -371,10 +371,8 @@ document.addEventListener("click",event=>{
  index=(index+Number(button.dataset.dressCarouselStep)+photos.length)%photos.length;
  root.dataset.carouselIndex=String(index);
  const image=root.querySelector(".ft-dress-carousel-image");
- const backdrop=root.querySelector(".ft-dress-carousel-backdrop");
  const count=root.querySelector(".ft-dress-carousel-count");
  if(image)image.src=photos[index];
- if(backdrop)backdrop.src=photos[index];
  if(count)count.textContent=(index+1)+" / "+photos.length;
 });
 function buildPublic(){const temp=document.createElement("div");temp.id="invitation";temp.style.display="none";document.body.appendChild(temp);renderPreview();const html=temp.innerHTML;temp.remove();return html}
