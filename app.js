@@ -257,9 +257,30 @@ function renderPreview(){
   const viewportHeight=window.innerHeight||document.documentElement.clientHeight||800;
   const travel=Math.max(0,rect.height-apple.getBoundingClientRect().height);
   const progress=Math.max(0,Math.min(1,(viewportHeight*0.55-rect.top)/Math.max(1,rect.height)));
-  // Smoothstep: плавный разгон в начале и торможение в конце пути.
+  // Плавная кривая движения плюс инерционное следование за прокруткой.
   const easedProgress=progress*progress*(3-2*progress);
-  apple.style.transform="translate3d(0,"+Math.round(travel*easedProgress)+"px,0)";
+  window.__ftAppleTarget=travel*easedProgress;
+  if(typeof window.__ftAppleCurrent!=="number")window.__ftAppleCurrent=window.__ftAppleTarget;
+  if(!window.__ftAppleAnimating){
+   window.__ftAppleAnimating=true;
+   const animateApple=()=>{
+    const activeTimeline=document.querySelector("#invitation .ft-timeline, #publicInvite .ft-timeline");
+    const activeApple=activeTimeline?.querySelector(".ft-timeline-apple");
+    if(!activeApple){window.__ftAppleAnimating=false;return;}
+    // Небольшой коэффициент создаёт мягкое, заметное инерционное движение.
+    window.__ftAppleCurrent+=(window.__ftAppleTarget-window.__ftAppleCurrent)*0.045;
+    const remaining=Math.abs(window.__ftAppleTarget-window.__ftAppleCurrent);
+    activeApple.style.transform="translate3d(0,"+window.__ftAppleCurrent.toFixed(2)+"px,0)";
+    if(remaining>0.18){
+     window.requestAnimationFrame(animateApple);
+    }else{
+     window.__ftAppleCurrent=window.__ftAppleTarget;
+     activeApple.style.transform="translate3d(0,"+window.__ftAppleCurrent.toFixed(2)+"px,0)";
+     window.__ftAppleAnimating=false;
+    }
+   };
+   window.requestAnimationFrame(animateApple);
+  }
  };
  if(!window.__ftTimelineAppleBound){
   window.__ftTimelineAppleBound=true;
