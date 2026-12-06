@@ -1356,15 +1356,17 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 }
 
 
-/* Dress-code photo carousel inside the mirror. */
-.ft-original-layout .ft-dress-scene{position:relative!important;}
+/* Full-bleed photo layer: the transparent opening in the mirror artwork
+   defines the visible photo shape, so the photo itself covers the whole mirror canvas. */
+.ft-original-layout .ft-dress-scene{position:relative!important;overflow:hidden;}
 .ft-original-layout .ft-dress-carousel{
-  position:absolute;z-index:2;top:245px;left:50%;transform:translateX(-50%);
-  width:min(190px,66%);height:230px;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  position:absolute;z-index:2;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;overflow:hidden;
 }
 .ft-original-layout .ft-dress-carousel-image{
-  display:block;width:100%;height:100%;object-fit:cover;border:4px solid #d9c99f;
-  border-radius:48% 48% 8px 8px;box-shadow:0 5px 18px #0008;background:#e9dfc9;
+  display:block;position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center center;
+  border:0;border-radius:0;box-shadow:none;background:transparent;
 }
 .ft-original-layout .ft-dress-arrow{
   pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:27px;height:27px;
@@ -1378,12 +1380,13 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   color:#f6e8c9;font:10px Manrope,sans-serif;text-shadow:0 1px 4px #000;
 }
 .ft-original-layout .ft-dress-carousel-empty{
-  width:100%;height:100%;border:1px dashed #d9c99f99;border-radius:48% 48% 8px 8px;
-  display:grid;place-items:center;color:#e7d8b5;background:#07142b55;
+  position:absolute;inset:0;width:100%;height:100%;
+  display:grid;place-items:center;color:#e7d8b5;background:transparent;
   font:10px/1.8 Manrope,sans-serif;letter-spacing:2px;text-align:center;
+  text-shadow:0 1px 5px #07142b;
 }
 .dress-photo-manager{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
 .dress-photo-thumb{width:88px;display:flex;flex-direction:column;gap:5px;}
 .dress-photo-thumb img{width:88px;height:88px;object-fit:cover;border-radius:7px;border:1px solid #c9c4b8;}
 .dress-photo-thumb .btn{font-size:11px;padding:5px 7px;}
-@media(max-width:700px){.ft-original-layout .ft-dress-carousel{top:245px;width:min(190px,66%);height:230px;}}
+@media(max-width:700px){.ft-original-layout .ft-dress-carousel{inset:0;width:100%;height:100%;}}
