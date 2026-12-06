@@ -1224,30 +1224,24 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-original-layout .ft-venue-scene>.ft-venue-address{width:100%;max-width:560px!important;box-sizing:border-box;}
 .ft-original-layout .ft-venue-scene>.ft-venue-address{margin-left:auto!important;margin-right:auto!important;}
 
-
-/* Landscape strip divider: render above the schedule section background and scene content */
-.ft-original-layout .ft-schedule{position:relative!important;isolation:isolate!important;}
-.ft-original-layout .ft-schedule::before{content:"";position:absolute;z-index:10!important;top:var(--ft-landscape-strip-top,0px);left:0;right:0;width:100%;height:150px;background:url("assets/original/landscape-strip.png") center top/100% 100% no-repeat;pointer-events:none;}
-@media(max-width:700px){.ft-original-layout .ft-schedule::before{height:105px;}}
-
-
-/* Restore the landscape transition between Venue and Schedule. Keep it above both the section background and its content. */
-.ft-original-layout .ft-schedule{position:relative!important;isolation:isolate!important;}
-.ft-original-layout .ft-schedule::before{
+/* Landscape transition: anchored to the bottom of Venue and layered above all scene artwork. */
+.ft-original-layout .ft-venue{position:relative!important;z-index:50!important;isolation:isolate!important;overflow:visible!important;}
+.ft-original-layout .ft-venue::after{
   content:"";
   position:absolute;
-  z-index:10!important;
-  top:var(--ft-landscape-strip-top,0px);
+  z-index:99999!important;
+  top:calc(100% - 150px + var(--ft-landscape-strip-top,0px));
   left:0;
   right:0;
   width:100%;
   height:150px;
-  border:0!important;
-  border-radius:0!important;
-  transform:none!important;
-  background:url("assets/original/landscape-strip.png") center top/100% 100% no-repeat;
+  background-image:url("assets/original/landscape-strip.png");
+  background-position:center top;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
   pointer-events:none;
 }
+.ft-original-layout .ft-schedule{position:relative!important;z-index:1!important;}
 @media(max-width:700px){
-  .ft-original-layout .ft-schedule::before{height:105px;}
+  .ft-original-layout .ft-venue::after{height:105px;top:calc(100% - 105px + var(--ft-landscape-strip-top,0px));}
 }
