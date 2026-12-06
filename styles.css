@@ -1365,7 +1365,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 }
 .ft-original-layout .ft-dress-carousel-image{
   display:block;position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center center;
+  object-fit:cover;object-position:center center;transform:scale(1);transform-origin:center center;
   border:0;border-radius:0;box-shadow:none;background:transparent;
 }
 .ft-original-layout .ft-dress-arrow{
