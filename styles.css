@@ -1283,6 +1283,13 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   position:absolute!important;
   z-index:102!important;
 }
+/* Keep all welcome copy above the dancing-couple artwork. */
+.ft-original-layout .ft-welcome-scene>.ft-overline,
+.ft-original-layout .ft-welcome-scene>.ft-welcome-title,
+.ft-original-layout .ft-welcome-scene>.ft-welcome-text{
+  position:relative!important;
+  z-index:103!important;
+}
 .ft-original-layout .ft-venue{
   z-index:1!important;
 }
