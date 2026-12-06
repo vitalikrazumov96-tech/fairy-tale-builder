@@ -212,7 +212,7 @@ function renderPreview(){
    <h2 class="ft-venue-title" style="${venueElementStyle("title")}">${esc(v.title)}</h2>
    <div class="ft-venue-name" style="${venueElementStyle("name")}">${esc(v.name)}</div><p class="ft-venue-address" style="${venueElementStyle("address")}">${esc(v.address)}</p>
    ${v.mapUrl?`<a class="ft-original-button ft-venue-button" style="${venueElementStyle("button")}" href="${esc(v.mapUrl)}" target="_blank" rel="noopener">${esc(v.mapLabel||'КАК ДОБРАТЬСЯ?')}</a>`:`<span class="ft-original-button ft-venue-button" style="${venueElementStyle("button")}">${esc(v.mapLabel||'ЛОКАЦИЯ')}</span>`}
- </div>`,`ft-venue`);
+ </div><img class="ft-landscape-transition" src="${asset('landscape-strip.png')}" alt="" aria-hidden="true"/>`,`ft-venue`);
  html+=section("schedule",`<div class="ft-original-scene ft-schedule-scene">
    <div class="ft-overline">ЧТО ВЫ ЗАБЫЛИ НА НАШЕМ БОЛОТЕ?</div><h2>${esc(data.schedule.title)}</h2>
    <div class="ft-timeline">${data.schedule.items.map((x,i)=>`<div class="ft-time-row"><span class="ft-time">${esc(x.time)}</span><span class="ft-time-marker">${i===0?'✦':i===1?'♧':i===2?'✧':i===3?'♫':'✦'}</span><span class="ft-time-name">${esc(x.name)}</span></div>`).join('')}</div>
