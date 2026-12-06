@@ -1215,3 +1215,11 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   .workspace.preview-open .preview-area{top:65px;padding:12px 8px;}
   .workspace.preview-open .preview-frame{height:calc(100dvh - 112px);}
 }
+
+
+/* Venue text width: use the available scene width */
+.ft-original-layout .ft-venue-scene{padding-left:12px!important;padding-right:12px!important;}
+.ft-original-layout .ft-venue-scene>.ft-venue-title,
+.ft-original-layout .ft-venue-scene>.ft-venue-name,
+.ft-original-layout .ft-venue-scene>.ft-venue-address{width:100%;max-width:560px!important;box-sizing:border-box;}
+.ft-original-layout .ft-venue-scene>.ft-venue-address{margin-left:auto!important;margin-right:auto!important;}
