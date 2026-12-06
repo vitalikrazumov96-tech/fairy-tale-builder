@@ -216,7 +216,7 @@ function renderPreview(){
  </div><img class="ft-landscape-transition" src="${asset('landscape-strip.png')}" alt="" aria-hidden="true"/>`,`ft-venue`);
  html+=section("schedule",`<div class="ft-original-scene ft-schedule-scene">
    <div class="ft-overline">ЧТО ВЫ ЗАБЫЛИ НА НАШЕМ БОЛОТЕ?</div><h2>${esc(data.schedule.title)}</h2>
-   <div class="ft-timeline">${data.schedule.items.map((x,i)=>`<div class="ft-time-row"><span class="ft-time">${esc(x.time)}</span><span class="ft-time-marker">${i===0?'✦':i===1?'♧':i===2?'✧':i===3?'♫':'✦'}</span><span class="ft-time-name">${esc(x.name)}</span></div>`).join('')}</div>
+   <div class="ft-timeline">${data.schedule.items.map((x,i)=>`<div class="ft-time-row"><span class="ft-time">${esc(x.time)}</span><span class="ft-time-marker">●</span><span class="ft-time-name">${esc(x.name)}</span></div>`).join('')}</div>
    <div class="ft-schedule-footer">✧　♬　✧　♬　✧</div>
  </div>`,`ft-schedule`);
  html+=section("dress",`<div class="ft-original-scene ft-dress-scene">
