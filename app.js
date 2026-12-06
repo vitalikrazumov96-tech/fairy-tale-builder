@@ -216,7 +216,7 @@ function renderPreview(){
  </div><img class="ft-landscape-transition" src="${asset('landscape-strip.png')}" alt="" aria-hidden="true"/>`,`ft-venue`);
  html+=section("schedule",`<div class="ft-original-scene ft-schedule-scene">
    <h2>${esc(data.schedule.title)}</h2>
-   <div class="ft-timeline">${data.schedule.items.map((x,i)=>`<div class="ft-time-row"><span class="ft-time">${esc(x.time)}</span><span class="ft-time-marker">●</span><span class="ft-time-name">${esc(x.name)}</span></div>`).join('')}</div>
+   <div class="ft-timeline"><svg class="ft-timeline-apple" viewBox="0 0 48 52" role="img" aria-label="Яблоко" xmlns="http://www.w3.org/2000/svg"><path d="M25 12C20 7 12 9 8 15 1 27 9 45 20 48c3 1 5-1 8-1s5 2 8 1c10-4 17-21 10-32-4-7-12-9-19-4-1 1-2 1-2 0Z" fill="#c93436" stroke="#7f2027" stroke-width="1.5"/><path d="M24 12C22 5 25 2 31 1" fill="none" stroke="#60412a" stroke-width="3" stroke-linecap="round"/><path d="M27 8C32 1 41 3 43 9c-7 4-12 3-16-1Z" fill="#668b4c" stroke="#45643b" stroke-width="1.2"/><path d="M13 21c-2 6-1 13 3 18" fill="none" stroke="#f08b7c" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>${data.schedule.items.map((x,i)=>`<div class="ft-time-row"><span class="ft-time">${esc(x.time)}</span><span class="ft-time-marker">●</span><span class="ft-time-name">${esc(x.name)}</span></div>`).join('')}</div>
    <div class="ft-schedule-footer">✧　♬　✧　♬　✧</div>
  </div>`,`ft-schedule`);
  html+=section("dress",`<div class="ft-original-scene ft-dress-scene">
