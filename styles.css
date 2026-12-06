@@ -1315,3 +1315,24 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 @media(max-width:700px){
   .ft-original-layout .ft-timeline-apple{left:82px!important;width:32px!important;height:36px!important;}
 }
+
+
+/* Dress-code: use the mirror ornament as the full-width section background. */
+.ft-original-layout .ft-dress{
+  background-image:url('assets/original/ornament-mirror.png')!important;
+  background-size:100% auto!important;
+  background-position:center top!important;
+  background-repeat:no-repeat!important;
+  background-color:#07142b!important;
+}
+.ft-original-layout .ft-dress-scene{
+  background:transparent!important;
+}
+.ft-original-layout .ft-dress-mirror-art{
+  display:none!important;
+}
+@media(max-width:700px){
+  .ft-original-layout .ft-dress{
+    background-size:100% auto!important;
+  }
+}
