@@ -331,8 +331,9 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-timeline:before{content:"";position:absolute;left:98px;top:4px;bottom:4px;width:1px;background:#d4b98188;}
 .ft-time-row{display:grid;grid-template-columns:66px 40px 1fr;align-items:center;gap:12px;min-height:118px;text-align:left;position:relative;}
 .ft-time-marker{width:40px;height:40px;display:grid;place-items:center;color:#f4d99e;font-size:12px;font-weight:900;line-height:1;background:transparent;border:0;border-radius:0;z-index:1;}
-.ft-schedule-footer{margin-top:30px;display:flex;align-items:center;justify-content:center;gap:var(--ft-apple-row-gap,8px);width:100%;position:relative;top:var(--ft-apple-row-top,0px);}
-.ft-schedule-footer img{display:block;width:var(--ft-apple-row-size,86px);height:calc(var(--ft-apple-row-size,86px)*1.125);object-fit:contain;flex:0 1 auto;transform-origin:50% 50%;animation:ft-apple-sway 1.6s ease-in-out infinite alternate;}
+.ft-schedule-footer{margin-top:30px;display:flex;align-items:center;justify-content:center;gap:0;width:100%;position:relative;top:var(--ft-apple-row-top,0px);z-index:50!important;overflow:visible!important;}
+.ft-schedule-footer img{display:block;width:var(--ft-apple-row-size,86px)!important;min-width:var(--ft-apple-row-size,86px)!important;max-width:none!important;height:calc(var(--ft-apple-row-size,86px)*1.125)!important;object-fit:contain;flex:0 0 var(--ft-apple-row-size,86px)!important;transform-origin:50% 50%;animation:ft-apple-sway 1.6s ease-in-out infinite alternate;}
+.ft-schedule-footer img+img{margin-left:calc(var(--ft-apple-row-size,86px)*var(--ft-apple-row-gap,9)/100)!important;}
 .ft-schedule-footer img:nth-child(2){animation-delay:-.45s;}
 .ft-schedule-footer img:nth-child(3){animation-delay:-.9s;}
 .ft-schedule-footer img:nth-child(4){animation-delay:-1.35s;}
@@ -1263,7 +1264,10 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   pointer-events:none!important;
   transform:none!important;
 }
-.ft-original-layout .ft-schedule{position:relative!important;z-index:1!important;}
+.ft-original-layout .ft-schedule{position:relative!important;z-index:20!important;overflow:visible!important;isolation:isolate!important;}
+.ft-original-layout .ft-schedule .ft-schedule-scene{overflow:visible!important;}
+.ft-original-layout .ft-dress{position:relative!important;z-index:1!important;}
+.ft-original-layout .ft-schedule-footer{position:relative!important;z-index:50!important;}
 /* The old cover-only strip must never appear as a second transition. */
 .ft-original-layout .ft-landscape-strip{display:none!important;}
 @media(max-width:700px){
