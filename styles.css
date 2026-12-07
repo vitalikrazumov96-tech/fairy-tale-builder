@@ -1469,3 +1469,9 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-original-layout .ft-rsvp-slipper{
   z-index:120!important;
 }
+
+
+/* RSVP background position controls: move only the section background image. */
+.ft-original-layout .ft-rsvp{
+  background-position:var(--ft-rsvp-bg-x,50%) var(--ft-rsvp-bg-y,50%)!important;
+}
