@@ -332,7 +332,13 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-time-row{display:grid;grid-template-columns:66px 40px 1fr;align-items:center;gap:12px;min-height:118px;text-align:left;position:relative;}
 .ft-time-marker{width:40px;height:40px;display:grid;place-items:center;color:#f4d99e;font-size:12px;font-weight:900;line-height:1;background:transparent;border:0;border-radius:0;z-index:1;}
 .ft-schedule-footer{margin-top:30px;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,28px);width:100%;}
-.ft-schedule-footer img{display:block;width:clamp(30px,4vw,48px);height:clamp(34px,4.5vw,54px);object-fit:contain;flex:0 1 auto;}
+.ft-schedule-footer img{display:block;width:clamp(36px,4.8vw,57.6px);height:clamp(40.8px,5.4vw,64.8px);object-fit:contain;flex:0 1 auto;transform-origin:50% 50%;animation:ft-apple-sway 3.2s ease-in-out infinite alternate;}
+.ft-schedule-footer img:nth-child(2){animation-delay:-.45s;}
+.ft-schedule-footer img:nth-child(3){animation-delay:-.9s;}
+.ft-schedule-footer img:nth-child(4){animation-delay:-1.35s;}
+.ft-schedule-footer img:nth-child(5){animation-delay:-1.8s;}
+@keyframes ft-apple-sway{from{transform:rotate(-5deg);}to{transform:rotate(5deg);}}
+@media(prefers-reduced-motion:reduce){.ft-schedule-footer img{animation:none;}}
 .ft-dress{min-height:865px;background:#07142b url('assets/original/texture-starfield.png') center/320px auto repeat!important;color:#f5e6c5;}
 .ft-dress-scene{width:100%;min-height:865px;padding:55px 25px 45px;background:linear-gradient(180deg,#08142b44,#08142bdc);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;}
 .ft-dress-mirror-art{width:150px;height:400px;object-fit:contain;filter:drop-shadow(0 8px 18px #0008);margin:0 auto 15px;}
