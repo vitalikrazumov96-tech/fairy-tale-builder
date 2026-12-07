@@ -333,7 +333,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-time-marker{width:40px;height:40px;display:grid;place-items:center;color:#f4d99e;font-size:12px;font-weight:900;line-height:1;background:transparent;border:0;border-radius:0;z-index:1;}
 .ft-schedule-footer{margin-top:30px;display:flex;align-items:center;justify-content:center;gap:0;width:100%;position:relative;top:var(--ft-apple-row-top,0px);z-index:50!important;overflow:visible!important;}
 .ft-schedule-footer img{display:block;width:var(--ft-apple-row-size,86px)!important;min-width:var(--ft-apple-row-size,86px)!important;max-width:none!important;height:calc(var(--ft-apple-row-size,86px)*1.125)!important;object-fit:contain;flex:0 0 var(--ft-apple-row-size,86px)!important;transform-origin:50% 50%;animation:ft-apple-sway 1.6s ease-in-out infinite alternate;}
-.ft-schedule-footer img+img{margin-left:calc(var(--ft-apple-row-size,86px)*var(--ft-apple-row-gap,9)/100)!important;}
+.ft-schedule-footer img+img{margin-left:var(--ft-apple-row-gap,7.74px)!important;}
 .ft-schedule-footer img:nth-child(2){animation-delay:-.45s;}
 .ft-schedule-footer img:nth-child(3){animation-delay:-.9s;}
 .ft-schedule-footer img:nth-child(4){animation-delay:-1.35s;}
@@ -1409,3 +1409,9 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .dress-photo-thumb img{width:88px;height:88px;object-fit:cover;border-radius:7px;border:1px solid #c9c4b8;}
 .dress-photo-thumb .btn{font-size:11px;padding:5px 7px;}
 @media(max-width:700px){.ft-original-layout .ft-dress-carousel{inset:0;width:100%;height:100%;}}
+
+
+/* Keep the Snow White artwork at a fixed visual scale when the apple row grows. */
+.ft-original-layout .ft-schedule{
+  background-size:auto 1150px!important;
+}
