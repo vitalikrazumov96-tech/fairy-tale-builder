@@ -1415,3 +1415,20 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-original-layout .ft-schedule{
   background-size:auto 1150px!important;
 }
+
+
+/* Decorative apple row is overlaid, so changing apple dimensions never
+   changes the schedule scene height or the gap before Dress code. */
+.ft-original-layout .ft-schedule .ft-schedule-scene{
+  position:relative!important;
+}
+.ft-original-layout .ft-schedule .ft-schedule-footer{
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  bottom:65px!important;
+  top:auto!important;
+  margin:0!important;
+  transform:translateY(var(--ft-apple-row-top,0px))!important;
+  width:100%!important;
+}
