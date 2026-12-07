@@ -1432,3 +1432,16 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   transform:translateY(var(--ft-apple-row-top,0px))!important;
   width:100%!important;
 }
+
+/* Dress-code palette: circular fabric-swatch thumbnails in the requested order. */
+.ft-original-layout .ft-original-palette .ft-dress-swatch{
+  display:block!important;position:relative!important;flex:0 0 36px!important;
+  width:36px!important;height:36px!important;padding:0!important;overflow:hidden!important;
+  border:1px solid #e8d6b0!important;border-radius:50%!important;
+  box-shadow:0 2px 9px #0007!important;background:transparent!important;
+}
+.ft-original-layout .ft-original-palette .ft-dress-swatch img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;object-fit:cover!important;border:0!important;
+  border-radius:50%!important;margin:0!important;
+}
