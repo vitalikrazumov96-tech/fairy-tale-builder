@@ -243,7 +243,7 @@ function renderPreview(){
  html+=section("schedule",`<div class="ft-original-scene ft-schedule-scene">
    <h2>${esc(data.schedule.title)}</h2>
    <div class="ft-timeline"><img class="ft-timeline-apple" src="${asset('apple-01.png')}" alt="Яблоко"/>${data.schedule.items.map((x,i)=>`<div class="ft-time-row"><span class="ft-time">${esc(x.time)}</span><span class="ft-time-marker">●</span><span class="ft-time-name">${esc(x.name)}</span></div>`).join('')}</div>
-   <div class="ft-schedule-footer">✧　♬　✧　♬　✧</div>
+   <div class="ft-schedule-footer" aria-label="Декоративные яблоки"><img src="${asset('apple-06.png')}" alt=""/><img src="${asset('apple-02.png')}" alt=""/><img src="${asset('apple-03.png')}" alt=""/><img src="${asset('apple-04.png')}" alt=""/><img src="${asset('apple-05.png')}" alt=""/></div>
  </div>`,`ft-schedule`);
  html+=section("dress",`<div class="ft-original-scene ft-dress-scene" style="--ft-dress-arrow-top:${Number(data.theme?.dressArrowTop??42)}%">
    <img class="ft-dress-mirror-art" src="${asset('ornament-mirror.png')}" alt="Сказочное зеркало"/>
