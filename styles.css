@@ -1501,9 +1501,9 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 
 /* Let the wishes curtain extend beyond section and layout bounds. */
 .ft-original-layout{overflow:visible!important;}
-.ft-original-layout section.invite-section.ft-wishes{overflow:visible!important;position:relative!important;z-index:500!important;}
+.ft-original-layout section.invite-section.ft-wishes{overflow:visible!important;position:relative!important;z-index:4!important;}
 .ft-original-layout section.invite-section.ft-wishes>.ft-wishes-scene{overflow:visible!important;position:relative!important;}
-.ft-original-layout section.invite-section.ft-wishes .ft-wishes-curtain{overflow:visible!important;z-index:1!important;}
+.ft-original-layout .ft-rsvp-scene .ft-wishes-curtain{position:absolute!important;z-index:0!important;overflow:visible!important;display:block!important;pointer-events:none!important;}
 
 
 /* Explicit stacking order inside the RSVP scene:
