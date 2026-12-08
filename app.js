@@ -98,7 +98,7 @@ async function initializeCloudSync(hadLocalData){
  cloudReady=true;
  $("#status").textContent="Облако синхронизировано";
 }
-function load(){try{const d=JSON.parse(localStorage.getItem("fairytale-builder-data"));if(d){data=merge(defaultData,d);if(data.couple?.bride==="Анна"&&data.couple?.groom==="Илья"&&data.couple?.date==="2027-07-07"){data.couple.bride="Екатерина";data.couple.groom="Виталий";data.couple.date="2027-08-20";data.couple.dateText="20 августа 2027";}}}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem("fairytale-builder-data"));if(d){data=merge(defaultData,d);data.theme=data.theme||{};data.theme.rsvpColors=merge(defaultData.theme.rsvpColors,d.theme?.rsvpColors||{});if(data.couple?.bride==="Анна"&&data.couple?.groom==="Илья"&&data.couple?.date==="2027-07-07"){data.couple.bride="Екатерина";data.couple.groom="Виталий";data.couple.date="2027-08-20";data.couple.dateText="20 августа 2027";}}}catch(e){}}
 function merge(a,b){if(Array.isArray(a))return Array.isArray(b)?b:a;if(a&&typeof a==="object"){const o={...a};for(const k in b||{})o[k]=k in a?merge(a[k],b[k]):b[k];return o}return b??a}
 function nav(){ $("#sectionNav").innerHTML=sections.map(([id,n,name])=>`<button class="nav-item ${active===id?"active":""}" data-section="${id}"><span class="num">${n}</span>${name}${data.visibility[id]===false?'<span class="hidden-tag">СКРЫТ</span>':""}</button>`).join(""); document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>select(b.dataset.section));}
 function select(id){active=id;nav();renderEditor();}
