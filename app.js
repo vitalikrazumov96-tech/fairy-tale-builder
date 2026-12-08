@@ -279,6 +279,7 @@ function renderPreview(){
    <div class="ft-original-palette" style="--ft-dress-palette-top:${Number(data.theme?.dressPaletteTop??0)}px;--ft-dress-swatch-size:${Number(data.theme?.dressPaletteSize??36)}px">${["fabric-swatch-olive.jpg","fabric-swatch-rose.jpg","fabric-swatch-champagne.jpg","fabric-swatch-dusty-rose.jpg","fabric-swatch-blue.jpg"].map((name,i)=>`<span class="ft-dress-swatch" aria-label="Образец ткани ${i+1}"><img src="${asset(name)}" alt=""/></span>`).join("")}</div>
  </div>`,`ft-dress`);
  html+=section("rsvp",`<div class="ft-original-scene ft-rsvp-scene">
+   <img class="ft-wishes-curtain" src="${asset('blue-curtain.png')}" alt="" aria-hidden="true" style="${wishesCurtainStyle()}"/>
    <img class="ft-rsvp-decoration ft-rsvp-birds" src="${asset('parchment-birds.png')}" alt="" aria-hidden="true" style="${rsvpDecorationStyle('rsvpParchmentBirds')}"/>
    <img class="ft-rsvp-decoration ft-rsvp-slipper" src="${asset('glass-slipper.png')}" alt="" aria-hidden="true" style="${rsvpDecorationStyle('rsvpGlassSlipper')}"/>
    <h2 class="ft-rsvp-title" style="${rsvpElementStyle("title")}">${esc(data.rsvp.title)}</h2>
@@ -286,7 +287,6 @@ function renderPreview(){
    ${data.rsvp.formUrl?`<a class="ft-original-button ft-rsvp-button" style="${rsvpElementStyle("button")}" href="${esc(data.rsvp.formUrl)}" target="_blank" rel="noopener">${esc(data.rsvp.button)}</a>`:`<span class="ft-original-button ft-rsvp-button" style="${rsvpElementStyle("button")}">${esc(data.rsvp.button)}</span>`}
  </div>`,`ft-rsvp`);
  html+=section("wishes",`<div class="ft-original-scene ft-wishes-scene">
-   <img class="ft-wishes-curtain" src="${asset('blue-curtain.png')}" alt="" aria-hidden="true" style="${wishesCurtainStyle()}"/>
    <h2 class="ft-wishes-title" style="${wishesTitleStyle()}">${esc(data.wishes.title)}</h2><p class="ft-wishes-copy" style="${wishesTextStyle()}">${esc(data.wishes.text)}</p><div class="ft-wishes-flourish">✦　♡　✦</div>
  </div>`,"ft-wishes");
  html+=section("countdown",`<div class="ft-original-scene ft-countdown-scene">
