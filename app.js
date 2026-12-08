@@ -287,7 +287,7 @@ function renderPreview(){
    ${data.rsvp.formUrl?`<a class="ft-original-button ft-rsvp-button" style="${rsvpElementStyle("button")}" href="${esc(data.rsvp.formUrl)}" target="_blank" rel="noopener">${esc(data.rsvp.button)}</a>`:`<span class="ft-original-button ft-rsvp-button" style="${rsvpElementStyle("button")}">${esc(data.rsvp.button)}</span>`}
  </div>`,`ft-rsvp`);
  html+=section("wishes",`<div class="ft-original-scene ft-wishes-scene">
-   <h2 class="ft-wishes-title" style="${wishesTitleStyle()}">${esc(data.wishes.title)}</h2><p class="ft-wishes-copy" style="${wishesTextStyle()}">${esc(data.wishes.text)}</p><div class="ft-wishes-flourish">✦　♡　✦</div>
+   <h2 class="ft-wishes-title" style="${wishesTitleStyle()}">${esc(data.wishes.title)}</h2><p class="ft-wishes-copy" style="${wishesTextStyle()}">${esc(data.wishes.text)}</p>
  </div>`,"ft-wishes");
  html+=section("countdown",`<div class="ft-original-scene ft-countdown-scene">
    <div class="ft-overline">МЫ УЖЕ СЧИТАЕМ ДНИ</div><h2>${esc(data.countdown.title)}</h2>
