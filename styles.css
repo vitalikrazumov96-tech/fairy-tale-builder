@@ -1451,13 +1451,12 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   margin:0!important;padding:0!important;
 }
 
-/* RSVP scene layers: blue curtain behind the parchment birds and all RSVP copy. */
-.ft-original-layout .ft-rsvp-scene{position:relative!important;isolation:isolate!important;overflow:visible!important;}
-.ft-original-layout .ft-rsvp-scene>.ft-wishes-curtain{position:absolute!important;z-index:0!important;display:block!important;pointer-events:none!important;}
+/* RSVP decorative assets: parchment birds stay behind the copy. */
+.ft-original-layout .ft-rsvp-scene{position:relative!important;isolation:isolate!important;overflow:hidden!important;}
 .ft-original-layout .ft-rsvp-decoration{position:absolute!important;display:block!important;height:auto!important;max-width:none!important;pointer-events:none!important;}
-.ft-original-layout .ft-rsvp-birds{z-index:1!important;}
+.ft-original-layout .ft-rsvp-birds{z-index:0!important;}
 .ft-original-layout .ft-rsvp-slipper{z-index:2!important;}
-.ft-original-layout .ft-rsvp-title,.ft-original-layout .ft-rsvp-text,.ft-original-layout .ft-rsvp-button{position:relative!important;z-index:10!important;}
+.ft-original-layout .ft-rsvp-title,.ft-original-layout .ft-rsvp-text,.ft-original-layout .ft-rsvp-button{position:relative;z-index:1;}
 
 /* Allow the RSVP glass slipper to overlap the dress-code/RSVP background seam. */
 .ft-original-layout .ft-dress{z-index:1!important;overflow:visible!important;}
@@ -1516,47 +1515,3 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-original-layout .ft-rsvp-title,
 .ft-original-layout .ft-rsvp-text,
 .ft-original-layout .ft-rsvp-button{z-index:10!important;}
-
-
-/* Final RSVP layer order: curtain visible over the scene background, birds above curtain,
-   and glass slipper plus copy above all decorative/background layers. */
-.ft-original-layout .ft-rsvp-scene{
-  position:relative!important;
-  isolation:isolate!important;
-  overflow:visible!important;
-}
-.ft-original-layout .ft-rsvp-scene>.ft-wishes-curtain{
-  position:absolute!important;
-  z-index:1!important;
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-}
-.ft-original-layout .ft-rsvp-scene>.ft-rsvp-birds{
-  position:absolute!important;
-  z-index:5!important;
-}
-.ft-original-layout .ft-rsvp-scene>.ft-rsvp-curtain{
-  position:absolute!important;
-  z-index:1!important;
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  height:100%!important;
-  object-fit:cover!important;
-  object-position:left top!important;
-}
-.ft-original-layout .ft-rsvp-scene>.ft-rsvp-birds{
-  position:absolute!important;
-  z-index:5!important;
-}
-.ft-original-layout .ft-rsvp-scene>.ft-rsvp-slipper{
-  position:absolute!important;
-  z-index:80!important;
-}
-.ft-original-layout .ft-rsvp-scene>.ft-rsvp-title,
-.ft-original-layout .ft-rsvp-scene>.ft-rsvp-text,
-.ft-original-layout .ft-rsvp-scene>.ft-rsvp-button{
-  position:relative!important;
-  z-index:40!important;
-}
