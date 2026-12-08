@@ -286,6 +286,14 @@ function renderPreview(){
  html+=`<footer class="ft-footer"><img class="ft-footer-frame" src="${asset('final-frame.png')}" alt=""/><div class="ft-footer-notes"><img src="${asset('music-note-1.png')}" alt=""/><img src="${asset('music-note-2.png')}" alt=""/><img src="${asset('music-notes.png')}" alt=""/></div><div class="ft-footer-names">${esc(c.bride)} <i>&</i> ${esc(c.groom)}</div><div class="ft-footer-date">${esc(c.dateText)}</div><div class="ft-footer-sign">${esc(data.footer.signoff)}</div><div class="ft-footer-last">СПАСИБО, ЧТО БУДЕТЕ С НАМИ!</div></footer></div>`;
  $("#invitation").innerHTML=html;
  applyRsvpColors();
+ if(!window.__ftRsvpRevealPlayed){
+  window.__ftRsvpRevealObserver?.disconnect();
+  const revealTarget=$("#invitation .ft-rsvp");
+  if(revealTarget&&"IntersectionObserver" in window){
+   window.__ftRsvpRevealObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){const scene=$("#invitation .ft-rsvp-scene");if(scene)scene.classList.add("ft-rsvp-revealed");window.__ftRsvpRevealPlayed=true;window.__ftRsvpRevealObserver.disconnect();}},{threshold:0.18});
+   window.__ftRsvpRevealObserver.observe(revealTarget);
+  }else if(revealTarget){const scene=$("#invitation .ft-rsvp-scene");if(scene)scene.classList.add("ft-rsvp-revealed");window.__ftRsvpRevealPlayed=true;}
+ }
  const setupApple=()=>{
   const timeline=document.querySelector("#invitation .ft-timeline, #publicInvite .ft-timeline");
   if(!timeline)return;
