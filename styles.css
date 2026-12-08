@@ -28,7 +28,7 @@
 .ft-dress{padding:78px 30px 83px;text-align:center;background:#e5e6db;min-height:350px}.ft-color-line{display:flex;justify-content:center;gap:8px;margin:28px auto 12px}.ft-color-line span{width:31px;height:31px;border-radius:50%;border:3px solid #f2efe8;box-shadow:0 0 0 1px #c9c8b9}.ft-dress-caption{font:7px Manrope;letter-spacing:2px;color:#8a8d7c;margin-top:15px}
 .ft-rsvp{padding:76px 29px 83px;text-align:center;background:#f6f2eb;min-height:380px}.ft-rsvp-icon{font:35px "Cormorant Garamond";color:#a5a58e;margin-bottom:20px}.ft-rsvp p b{font:9px Manrope;letter-spacing:1px;font-weight:500;color:#8b8c7c}.ft-rsvp-link{margin-top:27px;background:#8b927b;color:#fff;border:0;padding:14px 23px}
 .ft-wishes{padding:77px 33px 82px;text-align:center;background:#e9e8dd;min-height:350px}.ft-wishes-scene{position:relative!important;isolation:isolate;overflow:hidden}.ft-wishes-curtain{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-width:none!important;pointer-events:none!important;z-index:1!important}.ft-wishes-scene>h2,.ft-wishes-scene>.ft-wishes-copy,.ft-wishes-scene>.ft-wishes-flourish{position:relative!important;z-index:2!important}.ft-wishes-scene>.ft-wishes-copy{max-width:300px;margin-left:auto;margin-right:auto;}
-.editor-subsection{display:block;width:100%;margin:0 0 18px;padding:14px 0;border-bottom:1px solid var(--border,#e6e3dc)}.editor-subsection h3{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--text,#333)}.editor-subsection .field-grid{margin-top:10px}.ft-wishes-copy{font:11px/1.9 Manrope!important;letter-spacing:.7px;text-transform:uppercase;max-width:300px!important;color:#77796e!important}
+.editor-subsection{display:block;width:100%;margin:0 0 18px;padding:14px 0;border-bottom:1px solid var(--border,#e6e3dc)}.editor-subsection h3{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--text,#333)}.editor-subsection .field-grid{margin-top:10px}.ft-wishes-copy{letter-spacing:.7px;text-transform:uppercase;max-width:300px!important;color:#77796e!important}
 .ft-countdown-section{padding:80px 18px 82px;text-align:center;background:#f5f1e9;min-height:270px}.ft-countdown{display:flex;align-items:center;justify-content:center;gap:8px;margin:29px auto 0}.ft-countdown div{font:26px "Cormorant Garamond";color:#737b67;min-width:39px}.ft-countdown i{font:20px "Cormorant Garamond";font-style:normal;color:#b4aa9b}.ft-countdown small{display:block;font:7px Manrope;letter-spacing:1px;color:#969487;margin-top:5px}
 .ft-contacts{padding:76px 25px 78px;text-align:center;background:#e5e6db;min-height:290px}.ft-contact-name{font:24px "Cormorant Garamond";margin-top:24px;color:#646b57}.ft-contact-details{font:10px/1.9 Manrope;color:#858779;margin-top:8px}
 .ft-footer{min-height:570px;background:#dfe2d5;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:55px 20px;overflow:hidden}.ft-footer:before{content:"";position:absolute;inset:14px;border:1px solid #92998288}.ft-footer-flowers{width:190px;height:175px;color:#919981;opacity:.9;margin-bottom:0}.ft-footer-names{position:relative;font:italic 37px "Cormorant Garamond";color:#45483e;margin-top:-3px}.ft-footer-names i{font-size:23px;color:#a28e7d}.ft-footer-date{font:9px Manrope;letter-spacing:2px;color:#777e6b;margin-top:18px}.ft-footer-sign{font:italic 18px "Cormorant Garamond";color:#8b8e7c;margin-top:53px}.ft-footer-last{font:7px Manrope;letter-spacing:2px;color:#858b78;margin-top:28px}
@@ -200,8 +200,8 @@
 .ft-wishes-letter:before{content:"";position:absolute;inset:7px;border:1px solid #d9d8c8;pointer-events:none}
 .ft-wishes-stamp{width:42px;height:42px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:#a7a991;color:#f7f2e7;font:23px "Cormorant Garamond";box-shadow:0 0 0 4px #e3e0d1,0 0 0 5px #bcbda9}
 .ft-wishes .ft-overline{font-size:7px;letter-spacing:2px}
-.ft-wishes h2{font:italic 40px "Cormorant Garamond";color:#53594a;margin:13px 0 17px}
-.ft-wishes-copy{font:10px/2 Manrope!important;letter-spacing:1px;text-transform:uppercase;max-width:290px!important;color:#77796d!important;margin:auto!important}
+.ft-wishes h2{font-style:italic;color:#53594a;margin:13px 0 17px}
+.ft-wishes-copy{letter-spacing:1px;text-transform:uppercase;max-width:290px!important;color:#77796d!important;margin:auto!important}
 .ft-flourish{font:20px "Cormorant Garamond";color:#9da18a;margin-top:22px}
 .ft-countdown-section{padding:72px 18px 75px!important;background:#f4f0e7;min-height:310px}
 .ft-countdown-art{font:26px "Cormorant Garamond";color:#a2a28b;letter-spacing:8px;margin-bottom:18px}
@@ -358,8 +358,8 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-wishes{background-position:center calc(50% + var(--ft-wishes-bg-y,0px))!important;}
 .ft-wishes-scene{width:100%;min-height:920px;padding:45px 40px 60px;background:linear-gradient(180deg,#e9dfca20,#e9dfca55);display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .ft-wishes-knight{width:260px;height:300px;object-fit:contain;margin:0 auto 22px;}
-.ft-wishes h2{font-size:42px!important;color:#353044!important;}
-.ft-wishes p{max-width:245px!important;color:#4b4850!important;font-size:10px!important;line-height:1.95!important;letter-spacing:1px;text-transform:uppercase;}
+.ft-wishes h2{color:#353044!important;}
+.ft-wishes p{max-width:245px!important;color:#4b4850!important;line-height:1.95!important;letter-spacing:1px;text-transform:uppercase;}
 .ft-wishes-flourish{font:23px Georgia,serif;color:#9b7856;margin-top:25px;}
 .ft-countdown-section{min-height:470px;background:#07142b url('assets/original/scene-night-castle.jpg') center/cover no-repeat!important;color:#f5e8c9;}
 .ft-countdown-scene{width:100%;min-height:470px;padding:70px 20px;background:linear-gradient(180deg,#07132922,#071329c9);display:flex;flex-direction:column;align-items:center;justify-content:center;}
