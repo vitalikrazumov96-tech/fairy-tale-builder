@@ -354,6 +354,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-rsvp p{color:#f4e6c8!important;}
 .ft-rsvp p b{display:inline-block;margin-top:10px;color:#f6d99f;font:9px Manrope,sans-serif;letter-spacing:1.5px;}
 .ft-wishes{min-height:920px;background:#e9dfca url('assets/original/scene-parchment.jpg') center/cover no-repeat!important;color:#282b38;}
+.ft-wishes{background-position:center calc(50% + var(--ft-wishes-bg-y,0px))!important;}
 .ft-wishes-scene{width:100%;min-height:920px;padding:45px 40px 60px;background:linear-gradient(180deg,#e9dfca20,#e9dfca55);display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .ft-wishes-knight{width:260px;height:300px;object-fit:contain;margin:0 auto 22px;}
 .ft-wishes h2{font-size:42px!important;color:#353044!important;}
