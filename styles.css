@@ -1451,12 +1451,13 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   margin:0!important;padding:0!important;
 }
 
-/* RSVP decorative assets: parchment birds stay behind the copy. */
-.ft-original-layout .ft-rsvp-scene{position:relative!important;isolation:isolate!important;overflow:hidden!important;}
+/* RSVP scene layers: blue curtain behind the parchment birds and all RSVP copy. */
+.ft-original-layout .ft-rsvp-scene{position:relative!important;isolation:isolate!important;overflow:visible!important;}
+.ft-original-layout .ft-rsvp-scene>.ft-wishes-curtain{position:absolute!important;z-index:0!important;display:block!important;pointer-events:none!important;}
 .ft-original-layout .ft-rsvp-decoration{position:absolute!important;display:block!important;height:auto!important;max-width:none!important;pointer-events:none!important;}
-.ft-original-layout .ft-rsvp-birds{z-index:0!important;}
+.ft-original-layout .ft-rsvp-birds{z-index:1!important;}
 .ft-original-layout .ft-rsvp-slipper{z-index:2!important;}
-.ft-original-layout .ft-rsvp-title,.ft-original-layout .ft-rsvp-text,.ft-original-layout .ft-rsvp-button{position:relative;z-index:1;}
+.ft-original-layout .ft-rsvp-title,.ft-original-layout .ft-rsvp-text,.ft-original-layout .ft-rsvp-button{position:relative!important;z-index:10!important;}
 
 /* Allow the RSVP glass slipper to overlap the dress-code/RSVP background seam. */
 .ft-original-layout .ft-dress{z-index:1!important;overflow:visible!important;}
