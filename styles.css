@@ -1490,3 +1490,10 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-original-layout .ft-rsvp-scene.ft-rsvp-revealed .ft-rsvp-text{animation:ft-rsvp-rise-in .65s cubic-bezier(.2,.7,.25,1) .32s both;}
 .ft-original-layout .ft-rsvp-scene.ft-rsvp-revealed .ft-rsvp-button{animation:ft-rsvp-rise-in .65s cubic-bezier(.2,.7,.25,1) .46s both;}
 @media(prefers-reduced-motion:reduce){.ft-original-layout .ft-rsvp-scene .ft-rsvp-birds,.ft-original-layout .ft-rsvp-scene .ft-rsvp-title,.ft-original-layout .ft-rsvp-scene .ft-rsvp-text,.ft-original-layout .ft-rsvp-scene .ft-rsvp-button{opacity:1!important;animation:none!important;}}
+
+
+/* Wishes curtain may overlap the preceding section */
+.ft-original-layout>.invite-section.ft-wishes{overflow:visible!important;position:relative!important;z-index:4!important;}
+.ft-original-layout .ft-wishes-scene{overflow:visible!important;isolation:isolate;}
+.ft-original-layout .ft-wishes-curtain{z-index:1!important;}
+.ft-original-layout .ft-wishes-scene>h2,.ft-original-layout .ft-wishes-scene>.ft-wishes-copy,.ft-original-layout .ft-wishes-scene>.ft-wishes-flourish{position:relative!important;z-index:2!important;}
