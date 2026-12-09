@@ -1590,7 +1590,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-original-layout .ft-contacts-countdown-scene{
  width:100%;min-height:860px!important;padding:82px 26px 88px!important;
  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;
- background:linear-gradient(180deg,#07132955 0%,#071329a8 52%,#071329d9 100%)!important;
+ background:transparent!important;
  color:#f5e8c9!important;text-align:center;
 }
 .ft-original-layout .ft-contacts-countdown-scene .ft-contacts-title,
@@ -1603,6 +1603,10 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-original-layout .ft-contacts-countdown-scene .ft-contact-card{margin:12px auto 0;position:relative;z-index:2;}
 .ft-original-layout .ft-contacts-countdown-scene .ft-countdown-content{width:100%;margin:50px auto 0;position:relative;z-index:2;}
 .ft-original-layout .ft-contacts-countdown-scene .ft-countdown-content h2{margin:13px 0 0;}
+.ft-original-layout .ft-contacts-countdown-scene .ft-countdown{gap:calc(6px * var(--ft-countdown-scale,1))!important;}
+.ft-original-layout .ft-contacts-countdown-scene .ft-countdown>div{min-width:calc(49px * var(--ft-countdown-scale,1))!important;font-size:calc(25px * var(--ft-countdown-scale,1))!important;}
+.ft-original-layout .ft-contacts-countdown-scene .ft-countdown>div small{font-size:calc(7px * var(--ft-countdown-scale,1))!important;}
+.ft-original-layout .ft-contacts-countdown-scene .ft-countdown>i{font-size:calc(17px * var(--ft-countdown-scale,1))!important;}
 .ft-original-layout .ft-contacts-countdown-scene>.ft-countdown-castle-detail{z-index:1!important;}
 @media(max-width:700px){
  .ft-original-layout .invite-section.ft-contacts-countdown,
