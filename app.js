@@ -316,6 +316,12 @@ function renderPreview(){
   window.__ftRsvpRevealObserver=new IntersectionObserver(entries=>{for(const entry of entries){const scene=entry.target.querySelector(".ft-rsvp-scene");if(!scene)continue;if(entry.isIntersecting){scene.classList.remove("ft-rsvp-revealed");void scene.offsetWidth;scene.classList.add("ft-rsvp-revealed");}else{scene.classList.remove("ft-rsvp-revealed");}}},{threshold:0.18});
   window.__ftRsvpRevealObserver.observe(revealTarget);
  }else if(revealTarget){const scene=$("#invitation .ft-rsvp-scene");if(scene)scene.classList.add("ft-rsvp-revealed");}
+ window.__ftDancingCoupleObserver?.disconnect();
+ const dancingCouple=document.querySelector("#invitation .ft-dancing-couple, #publicInvite .ft-dancing-couple");
+ if(dancingCouple&&"IntersectionObserver" in window){
+  window.__ftDancingCoupleObserver=new IntersectionObserver(entries=>{for(const entry of entries){const couple=entry.target;if(entry.isIntersecting){couple.classList.remove("ft-dancing-couple-revealed");void couple.offsetWidth;couple.classList.add("ft-dancing-couple-revealed");}else{couple.classList.remove("ft-dancing-couple-revealed");}}},{threshold:0.01,rootMargin:"0px 0px -5% 0px"});
+  window.__ftDancingCoupleObserver.observe(dancingCouple);
+ }else if(dancingCouple){dancingCouple.classList.add("ft-dancing-couple-revealed");}
  window.__ftVenueOrnamentObserver?.disconnect();
  const venueOrnament=$("#invitation .ft-venue-ornament");
  if(venueOrnament&&"IntersectionObserver" in window){
