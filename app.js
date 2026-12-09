@@ -319,9 +319,9 @@ function renderPreview(){
  window.__ftDancingCoupleObserver?.disconnect();
  const dancingCouple=document.querySelector("#invitation .ft-dancing-couple, #publicInvite .ft-dancing-couple");
  if(dancingCouple&&"IntersectionObserver" in window){
-  window.__ftDancingCoupleObserver=new IntersectionObserver(entries=>{for(const entry of entries){const couple=entry.target;if(entry.isIntersecting){couple.classList.remove("ft-dancing-couple-revealed");void couple.offsetWidth;couple.classList.add("ft-dancing-couple-revealed");}else{couple.classList.remove("ft-dancing-couple-revealed");}}},{threshold:0.01,rootMargin:"0px 0px -5% 0px"});
+  window.__ftDancingCoupleObserver=new IntersectionObserver(entries=>{for(const entry of entries){const couple=entry.target;const scene=couple.closest(".ft-welcome-scene");if(entry.isIntersecting){couple.classList.remove("ft-dancing-couple-revealed");scene?.classList.remove("ft-welcome-text-revealed");void couple.offsetWidth;couple.classList.add("ft-dancing-couple-revealed");scene?.classList.add("ft-welcome-text-revealed");}else{couple.classList.remove("ft-dancing-couple-revealed");scene?.classList.remove("ft-welcome-text-revealed");}}},{threshold:0.01,rootMargin:"0px 0px -5% 0px"});
   window.__ftDancingCoupleObserver.observe(dancingCouple);
- }else if(dancingCouple){dancingCouple.classList.add("ft-dancing-couple-revealed");}
+ }else if(dancingCouple){dancingCouple.classList.add("ft-dancing-couple-revealed");dancingCouple.closest(".ft-welcome-scene")?.classList.add("ft-welcome-text-revealed");}
  window.__ftVenueOrnamentObserver?.disconnect();
  const venueOrnament=$("#invitation .ft-venue-ornament");
  if(venueOrnament&&"IntersectionObserver" in window){
