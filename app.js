@@ -316,11 +316,11 @@ function renderPreview(){
   window.__ftRsvpRevealObserver.observe(revealTarget);
  }else if(revealTarget){const scene=$("#invitation .ft-rsvp-scene");if(scene)scene.classList.add("ft-rsvp-revealed");}
  window.__ftVenueOrnamentObserver?.disconnect();
- const venueReveal=$("#invitation .ft-venue");
- if(venueReveal&&"IntersectionObserver" in window){
-  window.__ftVenueOrnamentObserver=new IntersectionObserver(entries=>{for(const entry of entries){const ornament=entry.target.querySelector(".ft-venue-ornament");if(!ornament)continue;if(entry.isIntersecting){ornament.classList.remove("ft-venue-ornament-revealed");void ornament.offsetWidth;ornament.classList.add("ft-venue-ornament-revealed");}else{ornament.classList.remove("ft-venue-ornament-revealed");}}},{threshold:0.2});
-  window.__ftVenueOrnamentObserver.observe(venueReveal);
- }else if(venueReveal){venueReveal.querySelector(".ft-venue-ornament")?.classList.add("ft-venue-ornament-revealed");}
+ const venueOrnament=$("#invitation .ft-venue-ornament");
+ if(venueOrnament&&"IntersectionObserver" in window){
+  window.__ftVenueOrnamentObserver=new IntersectionObserver(entries=>{for(const entry of entries){const ornament=entry.target;if(entry.isIntersecting){ornament.classList.remove("ft-venue-ornament-revealed");void ornament.offsetWidth;ornament.classList.add("ft-venue-ornament-revealed");}else{ornament.classList.remove("ft-venue-ornament-revealed");}}},{threshold:0.01,rootMargin:"0px 0px -5% 0px"});
+  window.__ftVenueOrnamentObserver.observe(venueOrnament);
+ }else if(venueOrnament){venueOrnament.classList.add("ft-venue-ornament-revealed");}
  const setupApple=()=>{
   const timeline=document.querySelector("#invitation .ft-timeline, #publicInvite .ft-timeline");
   if(!timeline)return;
