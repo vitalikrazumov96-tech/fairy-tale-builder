@@ -1747,3 +1747,14 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
     animation:none!important;opacity:1!important;translate:0 0!important;
   }
 }
+
+
+/* Fix: keep the cover names and date visible regardless of legacy reveal delays. */
+.ft-original-layout .cover-names,
+.ft-original-layout .cover-date{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  clip-path:none!important;
+  animation:none!important;
+}
