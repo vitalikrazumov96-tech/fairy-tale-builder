@@ -1571,3 +1571,11 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   margin-left:auto!important;
   margin-right:auto!important;
 }
+
+
+/* Castle detail bridges the Wishes / Countdown seam without changing section heights. */
+.ft-original-layout>.invite-section.ft-wishes{position:relative!important;z-index:4!important;overflow:visible!important;}
+.ft-original-layout>.invite-section.ft-countdown-section{position:relative!important;z-index:5!important;overflow:visible!important;}
+.ft-original-layout .ft-countdown-scene{position:relative!important;isolation:isolate!important;overflow:visible!important;}
+.ft-original-layout .ft-countdown-castle-detail{display:block!important;position:absolute!important;height:auto!important;max-width:none!important;pointer-events:none!important;z-index:1!important;}
+.ft-original-layout .ft-countdown-scene>.ft-overline,.ft-original-layout .ft-countdown-scene>h2,.ft-original-layout .ft-countdown-scene>.ft-countdown{position:relative!important;z-index:2!important;}
