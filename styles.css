@@ -1708,3 +1708,10 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 @media(prefers-reduced-motion:reduce){
   .ft-original-layout .ft-venue .ft-venue-ornament.ft-venue-ornament-revealed{animation:none;opacity:1;transform:translateX(87.912%);}
 }
+
+/* Keep the complete venue content above both decorative sibling images. */
+.ft-original-layout .ft-venue>.ft-venue-scene{
+  position:relative!important;
+  z-index:100000!important;
+  isolation:isolate!important;
+}
