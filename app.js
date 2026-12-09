@@ -365,8 +365,8 @@ function applyTypographySizes(){
  const set=(selector,key)=>document.querySelectorAll(`#invitation ${selector}`).forEach(el=>el.style.setProperty("font-size",`${Number(sizes[key])}px`,"important"));
  set(".cover-names, .ft-footer-names","names");
  set(".cover-date, .ft-footer-date","date");
- set(".ft-intro h2, .invite-section:not(.ft-venue):not(.ft-dress):not(.ft-rsvp):not(.ft-wishes) h2, .ft-venue-name, .ft-time, .ft-countdown div, .ft-contact-name, .ft-footer-sign","headings");
- set(".ft-intro p, .invite-section:not(.ft-venue):not(.ft-dress):not(.ft-rsvp):not(.ft-wishes) p, .ft-time-name, .ft-contact-details","body");
+ set(".ft-intro h2, .invite-section:not(.ft-venue):not(.ft-dress):not(.ft-rsvp):not(.ft-wishes):not(.ft-contacts) h2, .ft-venue-name, .ft-time, .ft-countdown div, .ft-footer-sign","headings");
+ set(".ft-intro p, .invite-section:not(.ft-venue):not(.ft-dress):not(.ft-rsvp):not(.ft-wishes):not(.ft-contacts) p, .ft-time-name","body");
  const venueSizes={kicker:8,title:38,name:22,address:15,button:8,...(data.theme?.venueSizes||{})};
  const venueSet=(selector,key)=>document.querySelectorAll(`#invitation ${selector}`).forEach(el=>el.style.setProperty("font-size",`${Number(venueSizes[key])}px`,"important"));
  venueSet(".ft-venue-scene>.ft-overline","kicker");
