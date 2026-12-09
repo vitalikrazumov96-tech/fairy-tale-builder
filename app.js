@@ -291,15 +291,15 @@ function renderPreview(){
  html+=section("wishes",`<div class="ft-original-scene ft-wishes-scene">
    <h2 class="ft-wishes-title" style="${wishesTitleStyle()}">${esc(data.wishes.title)}</h2><p class="ft-wishes-copy" style="${wishesTextStyle()}">${esc(data.wishes.text)}</p>
  </div>`,"ft-wishes");
+ html+=section("contacts",`<div class="ft-original-scene ft-contacts-scene">
+   <div class="ft-overline">МЫ ВСЕГДА НА СВЯЗИ</div><h2>${esc(data.contacts.title)}</h2><p>${esc(data.contacts.text)}</p>
+   <div class="ft-contact-card"><div class="ft-contact-name">${esc(data.contacts.name)}</div><div class="ft-contact-details">${data.contacts.phone?`<a href="tel:${esc(data.contacts.phone)}">${esc(data.contacts.phone)}</a>`:''}${data.contacts.telegram?`<a href="${esc(data.contacts.telegram.startsWith('http')?data.contacts.telegram:'https://t.me/'+data.contacts.telegram.replace(/^@/,''))}" target="_blank" rel="noopener">${esc(data.contacts.telegram)}</a>`:''}</div></div>
+ </div>`,`ft-contacts`);
  html+=section("countdown",`<div class="ft-original-scene ft-countdown-scene">
    <img class="ft-countdown-castle-detail" src="${asset('castle-detail-01.png')}" alt="" aria-hidden="true" style="${castleDetailStyle()}"/>
    <div class="ft-overline">МЫ УЖЕ СЧИТАЕМ ДНИ</div><h2>${esc(data.countdown.title)}</h2>
    <div class="ft-countdown" id="countdown"><div>—<small>ДНЕЙ</small></div><i>:</i><div>—<small>ЧАСОВ</small></div><i>:</i><div>—<small>МИНУТ</small></div><i>:</i><div>—<small>СЕКУНД</small></div></div>
  </div>`,`ft-countdown-section`);
- html+=section("contacts",`<div class="ft-original-scene ft-contacts-scene">
-   <div class="ft-overline">МЫ ВСЕГДА НА СВЯЗИ</div><h2>${esc(data.contacts.title)}</h2><p>${esc(data.contacts.text)}</p>
-   <div class="ft-contact-card"><div class="ft-contact-name">${esc(data.contacts.name)}</div><div class="ft-contact-details">${data.contacts.phone?`<a href="tel:${esc(data.contacts.phone)}">${esc(data.contacts.phone)}</a>`:''}${data.contacts.telegram?`<a href="${esc(data.contacts.telegram.startsWith('http')?data.contacts.telegram:'https://t.me/'+data.contacts.telegram.replace(/^@/,''))}" target="_blank" rel="noopener">${esc(data.contacts.telegram)}</a>`:''}</div></div>
- </div>`,`ft-contacts`);
  html+=`<footer class="ft-footer"><img class="ft-footer-frame" src="${asset('final-frame.png')}" alt=""/><div class="ft-footer-notes"><img src="${asset('music-note-1.png')}" alt=""/><img src="${asset('music-note-2.png')}" alt=""/><img src="${asset('music-notes.png')}" alt=""/></div><div class="ft-footer-names">${esc(c.bride)} <i>&</i> ${esc(c.groom)}</div><div class="ft-footer-date">${esc(c.dateText)}</div><div class="ft-footer-sign">${esc(data.footer.signoff)}</div><div class="ft-footer-last">СПАСИБО, ЧТО БУДЕТЕ С НАМИ!</div></footer></div>`;
  $("#invitation").innerHTML=html;
  applyRsvpColors();
