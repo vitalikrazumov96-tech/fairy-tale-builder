@@ -1662,3 +1662,12 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   -webkit-text-stroke:0 transparent!important;
   filter:none!important;
 }
+
+
+/* Match the final section height to the displayed final-frame artwork (25px top + 520px image). */
+.ft-original-layout>.ft-footer{
+  height:545px!important;
+  min-height:545px!important;
+  padding:0!important;
+  flex:none!important;
+}
