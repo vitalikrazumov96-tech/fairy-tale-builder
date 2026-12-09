@@ -1634,3 +1634,24 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 
 /* Final screen: remove legacy decorative notes and thank-you line; frame position is controlled by the editor. */
 .ft-original-layout .ft-footer-notes,.ft-original-layout .ft-footer-last{display:none!important;}
+
+
+/* Final artwork overlaps the section above without being clipped by the footer box. */
+.ft-original-layout>.ft-footer{
+  position:relative!important;
+  z-index:120!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+.ft-original-layout>.ft-footer>.ft-footer-frame{
+  position:absolute!important;
+  z-index:1!important;
+  display:block!important;
+  pointer-events:none!important;
+}
+.ft-original-layout>.ft-footer>.ft-footer-names,
+.ft-original-layout>.ft-footer>.ft-footer-date,
+.ft-original-layout>.ft-footer>.ft-footer-sign{
+  position:relative;
+  z-index:2!important;
+}
