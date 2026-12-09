@@ -1562,3 +1562,12 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-original-layout .ft-rsvp-title,
 .ft-original-layout .ft-rsvp-text,
 .ft-original-layout .ft-rsvp-button{z-index:10!important;}
+
+
+/* Wishes: widen the copy area and reduce the empty side margins. */
+.ft-original-layout .ft-wishes-scene>.ft-wishes-copy{
+  width:100%!important;
+  max-width:360px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
