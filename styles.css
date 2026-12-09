@@ -1671,3 +1671,33 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   padding:0!important;
   flex:none!important;
 }
+
+/* Venue ornament: fades in from the left and glides across one third of the page. */
+.ft-original-layout .ft-venue{position:relative!important;}
+.ft-original-layout .ft-venue .ft-venue-ornament{
+  position:absolute!important;
+  z-index:5!important;
+  top:7%!important;
+  left:-38%!important;
+  width:38%!important;
+  height:auto!important;
+  max-height:42%!important;
+  object-fit:contain!important;
+  margin:0!important;
+  padding:0!important;
+  opacity:0!important;
+  visibility:visible!important;
+  pointer-events:none!important;
+  transform:translateX(0);
+}
+.ft-original-layout .ft-venue .ft-venue-ornament.ft-venue-ornament-revealed{
+  animation:ft-venue-ornament-glide 4.8s cubic-bezier(.22,.62,.34,1) both;
+}
+@keyframes ft-venue-ornament-glide{
+  0%{opacity:0;transform:translateX(0);}
+  18%{opacity:1;}
+  100%{opacity:1;transform:translateX(33.333vw);}
+}
+@media(prefers-reduced-motion:reduce){
+  .ft-original-layout .ft-venue .ft-venue-ornament.ft-venue-ornament-revealed{animation:none;opacity:1;transform:translateX(33.333vw);}
+}
