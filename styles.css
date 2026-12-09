@@ -1686,10 +1686,11 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   display:block!important;
   margin:0!important;
   padding:0!important;
-  opacity:0!important;
+  /* Keep the artwork visible even if the preview's scroll container does not trigger IntersectionObserver. */
+  opacity:1!important;
   visibility:visible!important;
   pointer-events:none!important;
-  transform:translateX(0);
+  transform:translateX(51.28%);
   will-change:transform,opacity;
 }
 .ft-original-layout .ft-venue .ft-venue-ornament.ft-venue-ornament-revealed{
