@@ -1722,12 +1722,13 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   animation:ft-dancing-couple-glide 2.4s cubic-bezier(.22,.62,.34,1) both!important;
 }
 @keyframes ft-dancing-couple-glide{
-  0%{opacity:0;transform:translateX(calc(-50% - 260px));}
+  /* Use the independent translate property: the editor sets transform inline with !important. */
+  0%{opacity:0;translate:-260px 0;}
   18%{opacity:1;}
-  100%{opacity:1;transform:translateX(-50%);}
+  100%{opacity:1;translate:0 0;}
 }
 @media(prefers-reduced-motion:reduce){
   .ft-original-layout .ft-welcome-scene .ft-dancing-couple.ft-dancing-couple-revealed{
-    animation:none!important;opacity:1!important;transform:translateX(-50%)!important;
+    animation:none!important;opacity:1!important;translate:0 0!important;
   }
 }
