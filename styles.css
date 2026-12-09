@@ -913,7 +913,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
    ever becoming visible. Keep text opaque and reveal it with a clip-path. */
 .ft-original-layout .cover-names,
 .ft-original-layout .cover-date{
-  opacity:1!important;
+  opacity:1;
   visibility:visible!important;
   clip-path:inset(0 100% 0 0);
   animation:ft-cover-plaque-reveal 1.25s ease-out 3.75s both!important;
