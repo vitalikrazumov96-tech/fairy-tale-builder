@@ -1715,3 +1715,19 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   z-index:100000!important;
   isolation:isolate!important;
 }
+
+
+/* Welcome: reveal the dancing couple by gliding in from the left, like the venue ornament. */
+.ft-original-layout .ft-welcome-scene .ft-dancing-couple.ft-dancing-couple-revealed{
+  animation:ft-dancing-couple-glide 2.4s cubic-bezier(.22,.62,.34,1) both!important;
+}
+@keyframes ft-dancing-couple-glide{
+  0%{opacity:0;transform:translateX(calc(-50% - 260px));}
+  18%{opacity:1;}
+  100%{opacity:1;transform:translateX(-50%);}
+}
+@media(prefers-reduced-motion:reduce){
+  .ft-original-layout .ft-welcome-scene .ft-dancing-couple.ft-dancing-couple-revealed{
+    animation:none!important;opacity:1!important;transform:translateX(-50%)!important;
+  }
+}
