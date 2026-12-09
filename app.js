@@ -277,7 +277,7 @@ function renderPreview(){
    <h2 class="ft-venue-title" style="${venueElementStyle("title")}">${esc(v.title)}</h2>
    <div class="ft-venue-name" style="${venueElementStyle("name")}">${esc(v.name)}</div><p class="ft-venue-address" style="${venueElementStyle("address")}">${esc(v.address)}</p>
    ${v.mapUrl?`<a class="ft-original-button ft-venue-button" style="${venueElementStyle("button")}" href="${esc(v.mapUrl)}" target="_blank" rel="noopener">${esc(v.mapLabel||'КАК ДОБРАТЬСЯ?')}</a>`:`<span class="ft-original-button ft-venue-button" style="${venueElementStyle("button")}">${esc(v.mapLabel||'ЛОКАЦИЯ')}</span>`}
- </div><img class="ft-landscape-transition" src="${asset('landscape-strip.png')}" alt="" aria-hidden="true"/>`,`ft-venue`);
+ </div><img class="ft-venue-ornament" src="${asset('ornamental-frame-detail-02.png')}" alt="" aria-hidden="true"/><img class="ft-landscape-transition" src="${asset('landscape-strip.png')}" alt="" aria-hidden="true"/>`,`ft-venue`);
  html+=section("schedule",`<div class="ft-original-scene ft-schedule-scene">
    <h2>${esc(data.schedule.title)}</h2>
    <div class="ft-timeline"><img class="ft-timeline-apple" src="${asset('apple-01.png')}" alt="Яблоко"/>${data.schedule.items.map((x,i)=>`<div class="ft-time-row"><span class="ft-time">${esc(x.time)}</span><span class="ft-time-marker">●</span><span class="ft-time-name">${esc(x.name)}</span></div>`).join('')}</div>
@@ -315,6 +315,12 @@ function renderPreview(){
   window.__ftRsvpRevealObserver=new IntersectionObserver(entries=>{for(const entry of entries){const scene=entry.target.querySelector(".ft-rsvp-scene");if(!scene)continue;if(entry.isIntersecting){scene.classList.remove("ft-rsvp-revealed");void scene.offsetWidth;scene.classList.add("ft-rsvp-revealed");}else{scene.classList.remove("ft-rsvp-revealed");}}},{threshold:0.18});
   window.__ftRsvpRevealObserver.observe(revealTarget);
  }else if(revealTarget){const scene=$("#invitation .ft-rsvp-scene");if(scene)scene.classList.add("ft-rsvp-revealed");}
+ window.__ftVenueOrnamentObserver?.disconnect();
+ const venueReveal=$("#invitation .ft-venue");
+ if(venueReveal&&"IntersectionObserver" in window){
+  window.__ftVenueOrnamentObserver=new IntersectionObserver(entries=>{for(const entry of entries){const ornament=entry.target.querySelector(".ft-venue-ornament");if(!ornament)continue;if(entry.isIntersecting){ornament.classList.remove("ft-venue-ornament-revealed");void ornament.offsetWidth;ornament.classList.add("ft-venue-ornament-revealed");}else{ornament.classList.remove("ft-venue-ornament-revealed");}}},{threshold:0.2});
+  window.__ftVenueOrnamentObserver.observe(venueReveal);
+ }else if(venueReveal){venueReveal.querySelector(".ft-venue-ornament")?.classList.add("ft-venue-ornament-revealed");}
  const setupApple=()=>{
   const timeline=document.querySelector("#invitation .ft-timeline, #publicInvite .ft-timeline");
   if(!timeline)return;
