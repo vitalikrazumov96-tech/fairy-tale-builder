@@ -1862,18 +1862,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-original-layout .ft-schedule .ft-timeline-apple{
   left:133px!important;
 }
-.ft-original-layout .ft-schedule .ft-schedule-footer{
-  --ft-apple-row-size:56px!important;
-  --ft-apple-row-gap:3px!important;
-  max-width:312px!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-}
-.ft-original-layout .ft-schedule .ft-schedule-footer img{
-  width:var(--ft-apple-row-size)!important;
-  min-width:var(--ft-apple-row-size)!important;
-  flex-basis:var(--ft-apple-row-size)!important;
-}
+
 @media(max-width:700px){
   .ft-original-layout .ft-schedule .ft-timeline{
     width:100%!important;
@@ -1897,11 +1886,6 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
     left:117px!important;
     width:32px!important;
     height:36px!important;
-  }
-  .ft-original-layout .ft-schedule .ft-schedule-footer{
-    --ft-apple-row-size:46px!important;
-    --ft-apple-row-gap:2px!important;
-    max-width:264px!important;
   }
 }
 
