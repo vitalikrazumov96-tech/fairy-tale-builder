@@ -2011,3 +2011,8 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
     max-height:2.7em!important;
   }
 }
+
+
+/* Align schedule dots with the timeline after the 10px left shift of the marker column. */
+.ft-original-layout .ft-schedule .ft-timeline::before{left:138px!important;}
+@media(max-width:700px){.ft-original-layout .ft-schedule .ft-timeline::before{left:122px!important;}}
