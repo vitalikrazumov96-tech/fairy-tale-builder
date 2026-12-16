@@ -341,8 +341,10 @@ function renderPreview(){
   const appleHeight=apple.getBoundingClientRect().height;
   const firstMarker=markers[0]?.getBoundingClientRect();
   const lastMarker=markers[markers.length-1]?.getBoundingClientRect();
-  const startTop=firstMarker?firstMarker.top-rect.top+firstMarker.height/2-appleHeight/2:0;
-  const endTop=lastMarker?lastMarker.top-rect.top+lastMarker.height/2-appleHeight/2:Math.max(0,rect.height-appleHeight);
+  // Keep the entire apple image inside the line: its top edge starts at the
+  // first marker center and its bottom edge stops at the last marker center.
+  const startTop=firstMarker?firstMarker.top-rect.top+firstMarker.height/2:0;
+  const endTop=lastMarker?lastMarker.top-rect.top+lastMarker.height/2-appleHeight:Math.max(0,rect.height-appleHeight);
   const travel=Math.max(0,endTop-startTop);
   apple.style.top=startTop+"px";
   const viewportHeight=window.innerHeight||document.documentElement.clientHeight||800;
