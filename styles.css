@@ -1802,3 +1802,105 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
  .ft-original-layout .ft-schedule .ft-time-decoration{left:-26px!important;width:43px!important;height:38px!important;}
  .ft-original-layout .ft-schedule .ft-time-decoration[src$="wedding-bus.svg"]{left:-31px!important;width:49px!important;height:38px!important;}
 }
+
+
+/* Schedule layout: reserve separate grid columns for each ornament, time, marker and label.
+   This prevents decorative art and the moving apple from covering the schedule text. */
+.ft-original-layout .ft-schedule .ft-timeline{
+  width:100%!important;
+  max-width:340px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.ft-original-layout .ft-schedule .ft-time-row{
+  display:grid!important;
+  grid-template-columns:58px 58px 40px minmax(0,1fr)!important;
+  gap:8px!important;
+  min-height:118px!important;
+  align-items:center!important;
+  padding:8px 0!important;
+}
+.ft-original-layout .ft-schedule .ft-time-decoration{
+  position:static!important;
+  grid-column:1!important;
+  grid-row:1!important;
+  justify-self:center!important;
+  align-self:center!important;
+  width:54px!important;
+  height:48px!important;
+  max-width:100%!important;
+  transform:none!important;
+  translate:none!important;
+  object-fit:contain!important;
+}
+.ft-original-layout .ft-schedule .ft-time-decoration[src$="wedding-bus.svg"]{
+  width:58px!important;
+  height:48px!important;
+}
+.ft-original-layout .ft-schedule .ft-time{
+  grid-column:2!important;
+  grid-row:1!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.ft-original-layout .ft-schedule .ft-time-marker{
+  grid-column:3!important;
+  grid-row:1!important;
+  justify-self:center!important;
+}
+.ft-original-layout .ft-schedule .ft-time-name{
+  grid-column:4!important;
+  grid-row:1!important;
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+  padding-left:2px!important;
+}
+.ft-original-layout .ft-schedule .ft-timeline::before{
+  left:152px!important;
+}
+.ft-original-layout .ft-schedule .ft-timeline-apple{
+  left:133px!important;
+}
+.ft-original-layout .ft-schedule .ft-schedule-footer{
+  --ft-apple-row-size:56px!important;
+  --ft-apple-row-gap:3px!important;
+  max-width:312px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.ft-original-layout .ft-schedule .ft-schedule-footer img{
+  width:var(--ft-apple-row-size)!important;
+  min-width:var(--ft-apple-row-size)!important;
+  flex-basis:var(--ft-apple-row-size)!important;
+}
+@media(max-width:700px){
+  .ft-original-layout .ft-schedule .ft-timeline{
+    width:100%!important;
+    max-width:264px!important;
+  }
+  .ft-original-layout .ft-schedule .ft-time-row{
+    grid-template-columns:52px 52px 34px minmax(0,1fr)!important;
+    gap:6px!important;
+    min-height:118px!important;
+  }
+  .ft-original-layout .ft-schedule .ft-time-decoration{
+    width:48px!important;
+    height:42px!important;
+  }
+  .ft-original-layout .ft-schedule .ft-time-decoration[src$="wedding-bus.svg"]{
+    width:52px!important;
+    height:42px!important;
+  }
+  .ft-original-layout .ft-schedule .ft-timeline::before{left:133px!important;}
+  .ft-original-layout .ft-schedule .ft-timeline-apple{
+    left:117px!important;
+    width:32px!important;
+    height:36px!important;
+  }
+  .ft-original-layout .ft-schedule .ft-schedule-footer{
+    --ft-apple-row-size:46px!important;
+    --ft-apple-row-gap:2px!important;
+    max-width:264px!important;
+  }
+}
