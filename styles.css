@@ -1774,3 +1774,15 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
     opacity:1!important;clip-path:none!important;animation:none!important;
   }
 }
+
+
+/* Meeting schedule: stop the vertical track exactly at the first and last marker centers. */
+.ft-original-layout .ft-schedule .ft-timeline::before{
+  top:59px!important;
+  bottom:59px!important;
+  left:98px!important;
+  height:auto!important;
+}
+@media(max-width:700px){
+  .ft-original-layout .ft-schedule .ft-timeline::before{left:98px!important;}
+}
