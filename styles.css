@@ -1928,3 +1928,22 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
     max-height:2.6em!important;
   }
 }
+
+
+/* Shift schedule artwork, time labels and the apple track 10px left,
+   while keeping the activity descriptions in their existing column. */
+.ft-original-layout .ft-schedule .ft-time-decoration,
+.ft-original-layout .ft-schedule .ft-time,
+.ft-original-layout .ft-schedule .ft-time-marker{
+  translate:-10px 0!important;
+}
+.ft-original-layout .ft-schedule .ft-timeline::before{
+  left:142px!important;
+}
+.ft-original-layout .ft-schedule .ft-timeline-apple{
+  left:123px!important;
+}
+@media(max-width:700px){
+  .ft-original-layout .ft-schedule .ft-timeline::before{left:123px!important;}
+  .ft-original-layout .ft-schedule .ft-timeline-apple{left:107px!important;}
+}
