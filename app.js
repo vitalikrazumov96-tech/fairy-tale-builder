@@ -335,15 +335,22 @@ function renderPreview(){
   if(!apple)return;
   apple.style.position="absolute";
   apple.style.left="79px";
-  apple.style.top="0px";
   apple.style.margin="0";
   const rect=timeline.getBoundingClientRect();
+  const markers=timeline.querySelectorAll(".ft-time-marker");
+  const appleHeight=apple.getBoundingClientRect().height;
+  const firstMarker=markers[0]?.getBoundingClientRect();
+  const lastMarker=markers[markers.length-1]?.getBoundingClientRect();
+  const startTop=firstMarker?firstMarker.top-rect.top+firstMarker.height/2-appleHeight/2:0;
+  const endTop=lastMarker?lastMarker.top-rect.top+lastMarker.height/2-appleHeight/2:Math.max(0,rect.height-appleHeight);
+  const travel=Math.max(0,endTop-startTop);
+  apple.style.top=startTop+"px";
   const viewportHeight=window.innerHeight||document.documentElement.clientHeight||800;
-  const travel=Math.max(0,rect.height-apple.getBoundingClientRect().height);
   const progress=Math.max(0,Math.min(1,(viewportHeight*0.55-rect.top)/Math.max(1,rect.height)));
-  // Плавная кривая движения плюс инерционное следование за прокруткой.
+  // Яблоко проходит только расстояние между центрами крайних точек.
   const easedProgress=progress*progress*(3-2*progress);
   window.__ftAppleTarget=travel*easedProgress;
+  if(typeof window.__ftAppleCurrent!=="number"||window.__ftAppleCurrent>travel)window.__ftAppleCurrent=window.__ftAppleTarget;
   if(typeof window.__ftAppleCurrent!=="number")window.__ftAppleCurrent=window.__ftAppleTarget;
   if(!window.__ftAppleAnimating){
    window.__ftAppleAnimating=true;
