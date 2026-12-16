@@ -1946,3 +1946,68 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
   .ft-original-layout .ft-schedule .ft-timeline::before{left:123px!important;}
   .ft-original-layout .ft-schedule .ft-timeline-apple{left:107px!important;}
 }
+
+
+/* Refined schedule composition: center the timeline track and give labels
+   enough width to wrap at word boundaries instead of breaking words. */
+.ft-original-layout .ft-schedule .ft-schedule-scene{
+  padding-left:18px!important;
+  padding-right:18px!important;
+}
+.ft-original-layout .ft-schedule .ft-timeline{
+  max-width:360px!important;
+}
+.ft-original-layout .ft-schedule .ft-time-row{
+  grid-template-columns:54px 60px 40px minmax(0,1fr)!important;
+  gap:7px!important;
+}
+.ft-original-layout .ft-schedule .ft-time-decoration{
+  width:50px!important;
+  height:46px!important;
+}
+.ft-original-layout .ft-schedule .ft-time-decoration[src$="wedding-bus.svg"]{
+  width:54px!important;
+}
+.ft-original-layout .ft-schedule .ft-timeline::before{
+  left:148px!important;
+}
+.ft-original-layout .ft-schedule .ft-timeline-apple{
+  left:129px!important;
+}
+.ft-original-layout .ft-schedule .ft-time-name{
+  padding-left:0!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+  text-wrap:pretty;
+  font-size:9px!important;
+  line-height:1.35!important;
+  max-height:2.7em!important;
+}
+@media(max-width:700px){
+  .ft-original-layout .ft-schedule .ft-schedule-scene{
+    padding-left:12px!important;
+    padding-right:12px!important;
+  }
+  .ft-original-layout .ft-schedule .ft-timeline{
+    max-width:300px!important;
+  }
+  .ft-original-layout .ft-schedule .ft-time-row{
+    grid-template-columns:48px 54px 36px minmax(0,1fr)!important;
+    gap:6px!important;
+  }
+  .ft-original-layout .ft-schedule .ft-time-decoration{
+    width:44px!important;
+    height:40px!important;
+  }
+  .ft-original-layout .ft-schedule .ft-time-decoration[src$="wedding-bus.svg"]{
+    width:48px!important;
+  }
+  .ft-original-layout .ft-schedule .ft-timeline::before{left:138px!important;}
+  .ft-original-layout .ft-schedule .ft-timeline-apple{left:122px!important;}
+  .ft-original-layout .ft-schedule .ft-time-name{
+    font-size:8px!important;
+    line-height:1.35!important;
+    max-height:2.7em!important;
+  }
+}
