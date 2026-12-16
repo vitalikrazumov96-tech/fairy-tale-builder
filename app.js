@@ -350,7 +350,9 @@ function renderPreview(){
   apple.style.left=(lineLeft-apple.getBoundingClientRect().width/2)+"px";
   apple.style.top=startTop+"px";
   const viewportHeight=window.innerHeight||document.documentElement.clientHeight||800;
-  const progress=Math.max(0,Math.min(1,(viewportHeight*0.55-rect.top)/Math.max(1,rect.height)));
+  const lineHeight=Math.max(1,rect.height-lineTop-lineBottom);
+  const lineStartViewport=rect.top+lineTop;
+  const progress=Math.max(0,Math.min(1,(viewportHeight*0.55-lineStartViewport)/lineHeight));
   // Яблоко проходит только расстояние между центрами крайних точек.
   const easedProgress=progress*progress*(3-2*progress);
   window.__ftAppleTarget=travel*easedProgress;
