@@ -329,7 +329,7 @@ body{background:#050b22 url('assets/fairy-starfield.jpg') center top / 413px 460
 .ft-schedule-scene{width:100%;min-height:1150px;padding:320px 34px 65px;background:linear-gradient(180deg,#07132900 0%,#07132922 36%,#071329e8 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
 .ft-schedule h2{font-size:42px!important;color:#fff0d1!important;margin-bottom:32px!important;}
 .ft-timeline{width:100%;max-width:245px;position:relative;margin:30px auto 0;left:0;right:0;}
-.ft-timeline:before{content:"";position:absolute;left:98px;top:4px;bottom:4px;width:1px;background:#d4b98188;}
+.ft-timeline:before{content:"";position:absolute;left:98px;top:59px;bottom:59px;width:1px;background:#d4b98188;}
 .ft-time-row{display:grid;grid-template-columns:66px 40px 1fr;align-items:center;gap:12px;min-height:118px;text-align:left;position:relative;}
 .ft-time-marker{width:40px;height:40px;display:grid;place-items:center;color:#f4d99e;font-size:12px;font-weight:900;line-height:1;background:transparent;border:0;border-radius:0;z-index:1;}
 .ft-schedule-footer{margin-top:30px;display:flex;align-items:center;justify-content:center;gap:0;width:100%;position:relative;top:var(--ft-apple-row-top,0px);z-index:50!important;overflow:visible!important;}
