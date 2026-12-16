@@ -335,28 +335,15 @@ function renderPreview(){
   if(!apple)return;
   apple.style.position="absolute";
   apple.style.left="79px";
+  apple.style.top="0px";
   apple.style.margin="0";
   const rect=timeline.getBoundingClientRect();
-  const lineStyle=getComputedStyle(timeline,"::before");
-  const lineTop=parseFloat(lineStyle.top)||0;
-  const lineBottom=parseFloat(lineStyle.bottom)||0;
-  const appleHeight=apple.getBoundingClientRect().height;
-  // Use the rendered CSS track itself as the source of truth. Fit the full
-  // apple image between the pseudo-element's top and bottom edges.
-  const startTop=lineTop;
-  const endTop=Math.max(startTop,rect.height-lineBottom-appleHeight);
-  const travel=endTop-startTop;
-  const lineLeft=parseFloat(lineStyle.left)||98;
-  apple.style.left=(lineLeft-apple.getBoundingClientRect().width/2)+"px";
-  apple.style.top=startTop+"px";
   const viewportHeight=window.innerHeight||document.documentElement.clientHeight||800;
-  const lineHeight=Math.max(1,rect.height-lineTop-lineBottom);
-  const lineStartViewport=rect.top+lineTop;
-  const progress=Math.max(0,Math.min(1,(viewportHeight*0.55-lineStartViewport)/lineHeight));
-  // Яблоко проходит только расстояние между центрами крайних точек.
+  const travel=Math.max(0,rect.height-apple.getBoundingClientRect().height);
+  const progress=Math.max(0,Math.min(1,(viewportHeight*0.55-rect.top)/Math.max(1,rect.height)));
+  // Плавная кривая движения плюс инерционное следование за прокруткой.
   const easedProgress=progress*progress*(3-2*progress);
   window.__ftAppleTarget=travel*easedProgress;
-  if(typeof window.__ftAppleCurrent!=="number"||window.__ftAppleCurrent>travel)window.__ftAppleCurrent=window.__ftAppleTarget;
   if(typeof window.__ftAppleCurrent!=="number")window.__ftAppleCurrent=window.__ftAppleTarget;
   if(!window.__ftAppleAnimating){
    window.__ftAppleAnimating=true;
