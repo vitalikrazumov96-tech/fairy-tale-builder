@@ -337,15 +337,17 @@ function renderPreview(){
   apple.style.left="79px";
   apple.style.margin="0";
   const rect=timeline.getBoundingClientRect();
-  const markers=timeline.querySelectorAll(".ft-time-marker");
+  const lineStyle=getComputedStyle(timeline,"::before");
+  const lineTop=parseFloat(lineStyle.top)||0;
+  const lineBottom=parseFloat(lineStyle.bottom)||0;
   const appleHeight=apple.getBoundingClientRect().height;
-  const firstMarker=markers[0]?.getBoundingClientRect();
-  const lastMarker=markers[markers.length-1]?.getBoundingClientRect();
-  // Keep the entire apple image inside the line: its top edge starts at the
-  // first marker center and its bottom edge stops at the last marker center.
-  const startTop=firstMarker?firstMarker.top-rect.top+firstMarker.height/2:0;
-  const endTop=lastMarker?lastMarker.top-rect.top+lastMarker.height/2-appleHeight:Math.max(0,rect.height-appleHeight);
-  const travel=Math.max(0,endTop-startTop);
+  // Use the rendered CSS track itself as the source of truth. Fit the full
+  // apple image between the pseudo-element's top and bottom edges.
+  const startTop=lineTop;
+  const endTop=Math.max(startTop,rect.height-lineBottom-appleHeight);
+  const travel=endTop-startTop;
+  const lineLeft=parseFloat(lineStyle.left)||98;
+  apple.style.left=(lineLeft-apple.getBoundingClientRect().width/2)+"px";
   apple.style.top=startTop+"px";
   const viewportHeight=window.innerHeight||document.documentElement.clientHeight||800;
   const progress=Math.max(0,Math.min(1,(viewportHeight*0.55-rect.top)/Math.max(1,rect.height)));
