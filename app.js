@@ -1,36 +1,395 @@
 const defaultData = {
-  title:"Наша свадьба", slug:"our-wedding", published:false,
-  couple:{bride:"Екатерина",groom:"Виталий",date:"2027-08-20",dateText:"20.08.2027",music:"https://www.image2url.com/r2/default/audio/1796245065613-725220e1-c5a6-4242-af8c-9fa7db03868f.m4a",coverImage:""},
-  welcome:{kicker:"",title:"Друзья и родные!",text:"Мы сказали друг другу «да» и зовём вас разделить с нами этот особенный день. Будем счастливы видеть вас рядом!"},
-  venue:{title:"Место встречи",name:"Название площадки",address:"Адрес площадки, город",mapUrl:"",mapLabel:"КАК ДОБРАТЬСЯ?"},
-  schedule:{title:"Тайминг",subtitle:"ПЛАН НАШЕГО ДНЯ",items:[{time:"14:30",name:"Сбор гостей"},{time:"15:30",name:"Церемония"},{time:"16:30",name:"Банкет"},{time:"21:00",name:"Торт"},{time:"23:00",name:"Завершение вечера"}]},
-  dress:{title:"Дресс-код",text:"Поддержите атмосферу нашего дня",colors:["#d9c8bc","#a8aa9a","#e8dfd1","#8c766d","#c3b6a2"]},
-  rsvp:{title:"Анкета",subtitle:"Пожалуйста, заполните анкету до указанной даты",deadline:"2027-06-01",button:"ЗАПОЛНИТЬ АНКЕТУ",formUrl:""},
-  wishes:{title:"Пожелания",text:"Мы не хотим обременять вас хлопотами, поэтому конверт будет лучшим подарком. Однако для нас нет ничего дороже вашего присутствия!"},
-  countdown:{title:"До свадьбы"},
-  contacts:{title:"Контакты",text:"По всем вопросам можно обращаться:",name:"Организатор",phone:"",telegram:""},
-  footer:{signoff:"С любовью,"},
-  visibility:{welcome:true,venue:true,schedule:true,dress:true,rsvp:true,wishes:true,countdown:true,contacts:true},
-  theme:{
-    background:"#f7f2eb",accent:"#929783",
-    colors:{welcomeText:"#08162f",welcomeTitle:"#231f1f"},
-    fonts:{names:"greatvibes",date:"greatvibes",headings:"greatvibes",body:"greatvibes",marquee:"greatvibes"},
-    fontSizes:{names:28,date:36,headings:29,body:19},
-    textPositions:{names:{top:50},date:{bottom:60},welcomeTitle:{}},
-    imageSizes:{dancingCouple:418,welcomeTrumpet:150,welcomeNoteOne:34,welcomeNoteTwo:28,welcomeNoteThree:45,coverPlay:65,rsvpGlassSlipper:125,rsvpParchmentBirds:230},
-    venueFonts:{kicker:"montserrat",title:"cormorant",name:"cormorant",address:"manrope",button:"montserrat"},
-     scheduleFonts:{time:"cormorant",name:"cormorant"},scheduleTitleSize:40,dressFonts:{title:"cormorant",text:"cormorant"},dressSizes:{title:40,text:13},dressPositions:{title:{},text:{}},rsvpFonts:{title:"cormorant",text:"cormorant",button:"montserrat"},rsvpSizes:{title:40,text:14,button:9},rsvpPositions:{title:{},text:{},button:{}},rsvpColors:{title:"#fff0d0",text:"#f4e6c8",button:"#ffffff"},dressPaletteTop:0,dressPaletteSize:36,dressPhotoScale:80,dressPhotoOffsetY:0,dressArrowTop:42,appleRowSize:86,appleRowGap:9,appleRowTop:0,rsvpBackgroundX:50,rsvpBackgroundY:0,wishesTextSize:11,wishesFont:"cormorant",wishesColor:"#77796e",wishesTitleSize:32,wishesTitleFont:"cormorant",wishesTitleColor:"#45483e",wishesPositions:{title:{},text:{}},imageSizes:{dancingCouple:418,welcomeTrumpet:150,welcomeNoteOne:34,welcomeNoteTwo:28,welcomeNoteThree:45,coverPlay:65,rsvpGlassSlipper:125,rsvpParchmentBirds:230,wishesCurtain:100,castleDetail:100},dressPhotos:[],
-    imagePositions:{
-      dancingCouple:{top:275},
-      welcomeNoteOne:{top:57,right:122},
-      welcomeTrumpet:{right:165,top:102,bottom:13},
-      welcomeNoteTwo:{top:14,right:89},
-      welcomeNoteThree:{right:28,top:62},
-      coverPlay:{top:27,right:226,bottom:19},
-      rsvpGlassSlipper:{bottom:75,right:25},
-      rsvpParchmentBirds:{top:55,left:12},
-      castleDetail:{top:-140,left:0}
-    }
+  "title": "Наша свадьба",
+  "slug": "our-wedding",
+  "published": false,
+  "couple": {
+    "bride": "Екатерина",
+    "groom": "Виталий",
+    "date": "2027-08-20",
+    "dateText": "20.08.2027",
+    "music": "https://www.image2url.com/r2/default/audio/1796245065613-725220e1-c5a6-4242-af8c-9fa7db03868f.m4a",
+    "coverImage": ""
+  },
+  "welcome": {
+    "kicker": "",
+    "title": "Друзья и родные!",
+    "text": "Этот день — начало нашей новой главы. Мы мечтаем провести его в кругу самых родных и любимых людей, поэтому будем счастливы видеть вас рядом!"
+  },
+  "venue": {
+    "title": "Vinity Forest",
+    "name": "Место встречи",
+    "address": "Для вашего комфорта мы организуем трансфер до локации и обратно. Место сбора трансфера сообщим позже",
+    "mapUrl": "https://yandex.ru/maps/-/CXXOuN4C",
+    "mapLabel": "КАК ДОБРАТЬСЯ?"
+  },
+  "schedule": {
+    "title": "Тайминг",
+    "subtitle": "",
+    "items": [
+      {
+        "time": "15:00",
+        "name": "Сбор гостей у трансфера"
+      },
+      {
+        "time": "17:00",
+        "name": "Велком"
+      },
+      {
+        "time": "17:30",
+        "name": "Выездная церемония"
+      },
+      {
+        "time": "18:00",
+        "name": "Банкет"
+      },
+      {
+        "time": "23:00",
+        "name": "Завершение вечера"
+      }
+    ]
+  },
+  "dress": {
+    "title": "Дресс-код",
+    "text": "Мы очень стараемся сделать праздник особенным и будем рады, если в своих наряды вы поддержите цветовую гамму и стиль нашей свадьбы. \nДля мужчин допустим белый верх, черный низ",
+    "colors": [
+      "#d9c8bc",
+      "#a8aa9a",
+      "#e8dfd1",
+      "#8c766d",
+      "#c3b6a2"
+    ],
+    "photos": [],
+    "photoScales": [
+      59,
+      62,
+      65,
+      62,
+      59,
+      55
+    ]
+  },
+  "rsvp": {
+    "title": "Анкета",
+    "subtitle": "Пожалуйста, заполните анкету до указанной даты",
+    "deadline": "2027-06-01",
+    "button": "ЗАПОЛНИТЬ АНКЕТУ",
+    "formUrl": "https://a77674.webask.io/ijfrhqhke"
+  },
+  "wishes": {
+    "title": "Пожелания",
+    "text": "Самым главным подарком для нас будет ваше хорошее настроение на нашей свадьбе. А чтобы руки были свободны для крепких объятий, будем рады легким подаркам в конвертах."
+  },
+  "countdown": {
+    "title": "До свадьбы"
+  },
+  "contacts": {
+    "title": "Контакты",
+    "text": "Если у вас возникнут организационные вопросы или вы планируете творческий сюрприз, обращайтесь к нашему ведущему",
+    "name": "Александр",
+    "phone": "+79119217626",
+    "telegram": ""
+  },
+  "footer": {
+    "signoff": "С любовью,"
+  },
+  "visibility": {
+    "welcome": true,
+    "venue": true,
+    "schedule": true,
+    "dress": true,
+    "rsvp": true,
+    "wishes": true,
+    "countdown": true,
+    "contacts": true
+  },
+  "theme": {
+    "background": "#f7f2eb",
+    "accent": "#929783",
+    "colors": {
+      "welcomeText": "#08162f",
+      "welcomeTitle": "#231f1f"
+    },
+    "fonts": {
+      "names": "venzelLira",
+      "date": "venzelLira",
+      "headings": "venzelLira",
+      "body": "prata",
+      "marquee": "venzelLira"
+    },
+    "fontSizes": {
+      "names": 28,
+      "date": 35,
+      "headings": 29,
+      "body": 14,
+      "dancingCouple": 420,
+      "welcomeTrumpet": 150,
+      "welcomeNoteOne": 34,
+      "welcomeNoteTwo": 28,
+      "welcomeNoteThree": 45,
+      "coverPlay": 65,
+      "venueTitle": 43,
+      "venueName": 29,
+      "landscapeStrip": 150,
+      "dressPaletteTop": 400,
+      "dressTitle": 44,
+      "dressText": 17,
+      "dressPhotoScale": 70,
+      "dressPhotoOffsetY": -42,
+      "dressArrowTop": 47,
+      "appleRowSize": 95,
+      "appleRowTop": 50,
+      "appleRowGap": 0,
+      "rsvpGlassSlipper": 400,
+      "rsvpParchmentBirds": 258,
+      "wishesTitle": 35,
+      "contactsTitle": 46,
+      "contactsText": 15,
+      "contactsDetails": 28,
+      "contactsName": 47
+    },
+    "textPositions": {
+      "names": {
+        "top": 40
+      },
+      "date": {
+        "bottom": 60
+      },
+      "welcomeTitle": {
+        "top": 0,
+        "right": 4
+      },
+      "wishesTitle": {
+        "top": 146
+      },
+      "welcomeText": {
+        "top": 7
+      }
+    },
+    "imageSizes": {
+      "dancingCouple": 418,
+      "welcomeTrumpet": 150,
+      "welcomeNoteOne": 34,
+      "welcomeNoteTwo": 28,
+      "welcomeNoteThree": 45,
+      "coverPlay": 65,
+      "rsvpGlassSlipper": 360,
+      "rsvpParchmentBirds": 322,
+      "wishesCurtain": 101,
+      "castleDetail": 109,
+      "landscapeStrip": 104
+    },
+    "venueFonts": {
+      "kicker": "montserrat",
+      "title": "prata",
+      "name": "venzelLira",
+      "address": "prata",
+      "button": "venzelLira"
+    },
+    "scheduleFonts": {
+      "time": "venzelNova",
+      "name": "prata"
+    },
+    "scheduleTitleSize": 53,
+    "dressFonts": {
+      "title": "cormorant",
+      "text": "prata"
+    },
+    "dressSizes": {
+      "title": 38,
+      "text": 11
+    },
+    "dressPositions": {
+      "title": {},
+      "text": {}
+    },
+    "rsvpFonts": {
+      "title": "greatvibes",
+      "text": "cormorant",
+      "button": "montserrat"
+    },
+    "rsvpSizes": {
+      "title": 52,
+      "text": 13,
+      "button": 10
+    },
+    "rsvpPositions": {
+      "title": {
+        "top": 254,
+        "right": 93
+      },
+      "text": {
+        "top": 338
+      },
+      "button": {
+        "top": 409
+      }
+    },
+    "rsvpColors": {
+      "title": "#314668",
+      "text": "#304667",
+      "button": "#ffffff"
+    },
+    "dressPaletteTop": 400,
+    "dressPaletteSize": 44,
+    "dressPhotoScale": 70,
+    "dressPhotoOffsetY": -42,
+    "dressArrowTop": 44,
+    "appleRowSize": 86,
+    "appleRowGap": -23,
+    "appleRowTop": 114,
+    "rsvpBackgroundX": 20,
+    "rsvpBackgroundY": -235,
+    "wishesTextSize": 15,
+    "wishesFont": "prata",
+    "wishesColor": "#02122c",
+    "wishesTitleSize": 41,
+    "wishesTitleFont": "greatvibes",
+    "wishesTitleColor": "#45483e",
+    "wishesPositions": {
+      "title": {
+        "top": 321
+      },
+      "text": {
+        "top": 400
+      }
+    },
+    "dressPhotos": [],
+    "imagePositions": {
+      "dancingCouple": {
+        "top": 275
+      },
+      "welcomeNoteOne": {
+        "top": 57,
+        "right": 122
+      },
+      "welcomeTrumpet": {
+        "right": 165,
+        "top": 102,
+        "bottom": 13
+      },
+      "welcomeNoteTwo": {
+        "top": 14,
+        "right": 89
+      },
+      "welcomeNoteThree": {
+        "right": 28,
+        "top": 62
+      },
+      "coverPlay": {
+        "top": 27,
+        "right": 226,
+        "bottom": 19
+      },
+      "rsvpGlassSlipper": {
+        "bottom": 75,
+        "right": -27,
+        "top": -203
+      },
+      "rsvpParchmentBirds": {
+        "top": 171,
+        "left": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "castleDetail": {
+        "top": -93,
+        "left": -16,
+        "right": 13
+      },
+      "wishesCurtain": {
+        "top": 487
+      }
+    },
+    "venueSizes": {
+      "title": 41,
+      "name": 31,
+      "button": 22,
+      "address": 14
+    },
+    "venuePositions": {
+      "name": {
+        "top": 95
+      },
+      "address": {
+        "top": 154
+      },
+      "button": {
+        "bottom": 141,
+        "right": 30
+      },
+      "title": {
+        "top": 329
+      }
+    },
+    "landscapeStripTop": 43,
+    "landscapeStripSize": 104,
+    "rsvpBirdsX": -11,
+    "wishesBackgroundY": -10,
+    "contactsSizes": {
+      "title": 46,
+      "text": 15,
+      "details": 28,
+      "name": 47
+    },
+    "contactsPositions": {
+      "title": {
+        "top": 135
+      },
+      "text": {
+        "top": 203
+      },
+      "name": {
+        "top": -105
+      },
+      "details": {
+        "top": -50
+      }
+    },
+    "countdownSizes": {
+      "timer": 27,
+      "title": 46
+    },
+    "countdownPositions": {
+      "timer": {
+        "top": 164
+      },
+      "title": {
+        "top": 120
+      }
+    },
+    "contactLinePositions": {
+      "top": {
+        "offset": -88
+      },
+      "bottom": {
+        "offset": 29
+      }
+    },
+    "finalFrameTop": -69,
+    "footerSizes": {
+      "names": 43,
+      "date": 24,
+      "sign": 30
+    },
+    "footerPositions": {
+      "sign": {
+        "top": -2
+      },
+      "date": {
+        "top": 405,
+        "right": 92
+      },
+      "names": {
+        "top": 146
+      }
+    },
+    "footerColors": {
+      "date": "#000525",
+      "sign": "#000424",
+      "names": "#f4e6c8"
+    },
+    "footerHeight": 475,
+    "venueOrnamentTop": 425
   }
 };
 let data = structuredClone(defaultData);
