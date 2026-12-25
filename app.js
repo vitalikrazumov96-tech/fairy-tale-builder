@@ -392,6 +392,14 @@ function applyTypographySizes(){
  set(".cover-date","date");
  set(".ft-intro h2, .invite-section:not(.ft-venue):not(.ft-dress):not(.ft-rsvp):not(.ft-wishes):not(.ft-contacts) h2, .ft-venue-name, .ft-time, .ft-countdown div","headings");
  set(".ft-intro p, .invite-section:not(.ft-venue):not(.ft-dress):not(.ft-rsvp):not(.ft-wishes):not(.ft-contacts) p, .ft-time-name","body");
+ const scheduleTitleSize=Number(data.theme?.scheduleTitleSize??40);
+ document.querySelectorAll("#invitation .ft-schedule-title").forEach(el=>el.style.setProperty("font-size",scheduleTitleSize+"px","important"));
+ const scheduleFontMap={cormorant:'"Cormorant Garamond",serif',playfair:'"Playfair Display",serif',marcellus:'"Marcellus",serif',cinzel:'"Cinzel",serif',greatvibes:'"Great Vibes",cursive',unifraktur:'"UnifrakturMaguntia",serif',lora:'"Lora",serif',manrope:'"Manrope",sans-serif',montserrat:'"Montserrat",sans-serif',poiret:'"Poiret One",sans-serif',lombardina:'"Lombardina Initial One",serif',venzelNova:'"Venzel Nova",serif',venzelLira:'"Venzel Lira",serif',prata:'"Prata",serif'};
+ const scheduleFonts=data.theme?.scheduleFonts||{};
+ const timeFamily=scheduleFontMap[scheduleFonts.time||"cormorant"]||scheduleFontMap.cormorant;
+ const nameFamily=scheduleFontMap[scheduleFonts.name||"cormorant"]||scheduleFontMap.cormorant;
+ document.querySelectorAll("#invitation .ft-time").forEach(el=>el.style.setProperty("font-family",timeFamily,"important"));
+ document.querySelectorAll("#invitation .ft-time-name").forEach(el=>el.style.setProperty("font-family",nameFamily,"important"));
  const venueSizes={kicker:8,title:38,name:22,address:15,button:8,...(data.theme?.venueSizes||{})};
  const venueSet=(selector,key)=>document.querySelectorAll(`#invitation ${selector}`).forEach(el=>{el.style.setProperty("font-size",`${Number(venueSizes[key])}px`,"important");el.style.setProperty("font-family",venueFontFamily(key),"important");});
  venueSet(".ft-venue-scene>.ft-overline","kicker");
